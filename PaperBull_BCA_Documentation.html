@@ -1,0 +1,3314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaperBull – BCA Final Year Project Documentation</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F172A;
+      --blue: #2563EB;
+      --blue-light: #3B82F6;
+      --accent: #10B981;
+      --accent2: #8B5CF6;
+      --grey: #E2E8F0;
+      --grey-mid: #94A3B8;
+      --grey-dark: #334155;
+      --bg: #0F172A;
+      --card: #1E293B;
+      --card2: #243043;
+      --border: #2D3F5A;
+      --text: #E2E8F0;
+      --text-muted: #94A3B8;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ─── LAYOUT ─── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR TOC ─── */
+    .toc-sidebar {
+      width: 270px;
+      min-width: 270px;
+      background: #141E2E;
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 24px 0 40px;
+      z-index: 100;
+    }
+
+    .toc-logo {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .toc-logo h2 {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #10B981, #2563EB);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .toc-logo p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toc-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 20px 6px;
+    }
+
+    .toc-sidebar a {
+      display: block;
+      padding: 6px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .toc-sidebar a:hover,
+    .toc-sidebar a.active {
+      color: var(--blue-light);
+      border-left-color: var(--blue-light);
+      background: rgba(37, 99, 235, 0.07);
+    }
+
+    .toc-sidebar a.chapter {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .toc-sidebar a.sub {
+      padding-left: 32px;
+      font-size: 12px;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main {
+      flex: 1;
+      max-width: 1100px;
+      padding: 0 48px 80px;
+      overflow-x: hidden;
+    }
+
+    /* ─── COVER PAGE ─── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 40px;
+      background: linear-gradient(135deg, #0A1628 0%, #0F172A 50%, #0D1F35 100%);
+      position: relative;
+      overflow: hidden;
+      margin: 0 -48px;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .cover-logo {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, #10B981, #2563EB);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 40px rgba(16, 185, 129, 0.3);
+    }
+
+    .cover h1 {
+      font-size: 54px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF 0%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .cover-tagline {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 48px;
+    }
+
+    .cover-tagline span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cover-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+      border-radius: 2px;
+      margin: 0 auto 40px;
+    }
+
+    .cover-info {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 16px 48px;
+      text-align: left;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cover-info-item label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .cover-info-item span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .cover-year {
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ─── PAGE SECTIONS ─── */
+    .page-section {
+      padding: 60px 0 0;
+      scroll-margin-top: 30px;
+    }
+
+    .chapter-header {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .chapter-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .chapter-title span {
+      color: var(--blue);
+    }
+
+    /* ─── SECTION HEADINGS ─── */
+    h2.section-h {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 40px 0 16px;
+      padding-left: 14px;
+      border-left: 4px solid var(--blue);
+    }
+
+    h3.sub-h {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--blue-light);
+      margin: 28px 0 12px;
+    }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* ─── INFO GRID ─── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-card .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .info-card .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .info-card .value.accent {
+      color: var(--accent);
+    }
+
+    .info-card .value.blue {
+      color: var(--blue-light);
+    }
+
+    .info-card .value.purple {
+      color: var(--accent2);
+    }
+
+    /* ─── TABLES ─── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: linear-gradient(135deg, #1E3A5F, #1E293B);
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-top: 1px solid rgba(45, 63, 90, 0.5);
+      transition: background 0.15s;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    tbody tr:hover {
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    tbody td {
+      padding: 11px 16px;
+      font-size: 13.5px;
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tbody td code {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--blue-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    tbody td .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-pk {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-fk {
+      background: rgba(37, 99, 235, 0.15);
+      color: #60A5FA;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+    }
+
+    .badge-nn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-u {
+      background: rgba(139, 92, 246, 0.15);
+      color: #A78BFA;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    /* ─── CODE BLOCKS ─── */
+    pre {
+      background: #0A1628;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #CBD5E1;
+      margin: 16px 0 24px;
+    }
+
+    pre .kw {
+      color: #7DD3FC;
+      font-weight: 600;
+    }
+
+    pre .str {
+      color: #86EFAC;
+    }
+
+    pre .cm {
+      color: #64748B;
+      font-style: italic;
+    }
+
+    pre .fn {
+      color: #FDE68A;
+    }
+
+    pre .num {
+      color: #F9A8D4;
+    }
+
+    code {
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    /* ─── DIAGRAMS ─── */
+    .diagram-container {
+      background: #0A1628;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      margin: 24px 0;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* ─── SVG DIAGRAMS ─── */
+    svg text {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ─── FEATURE GRID ─── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .feature-item {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .feature-item .fi-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .feature-item .fi-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .feature-item .fi-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ─── HIGHLIGHT BOX ─── */
+    .highlight-box {
+      border-left: 4px solid var(--accent);
+      background: rgba(16, 185, 129, 0.06);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .highlight-box.blue {
+      border-left-color: var(--blue);
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .highlight-box.purple {
+      border-left-color: var(--accent2);
+      background: rgba(139, 92, 246, 0.06);
+    }
+
+    /* ─── BADGES ─── */
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--blue-light);
+      margin: 3px;
+    }
+
+    /* ─── PARAGRAPH ─── */
+    p {
+      color: var(--text);
+      margin-bottom: 14px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #F8FAFC;
+      font-weight: 600;
+    }
+
+    /* ─── LIST ─── */
+    ul,
+    ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    li::marker {
+      color: var(--blue);
+    }
+
+    /* ─── CERTIFICATE PAGE ─── */
+    .cert-page {
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 52px 56px;
+      text-align: center;
+      background: var(--card);
+      position: relative;
+      overflow: hidden;
+      margin: 40px 0;
+    }
+
+    .cert-page::before {
+      content: '✦';
+      font-size: 200px;
+      color: rgba(37, 99, 235, 0.03);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cert-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .cert-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .cert-body {
+      font-size: 15px;
+      line-height: 2;
+      color: var(--text);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cert-body strong {
+      color: var(--accent);
+    }
+
+    .cert-sig {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .cert-sig-item {
+      text-align: center;
+    }
+
+    .cert-sig-line {
+      width: 140px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 8px;
+    }
+
+    .cert-sig-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cert-sig-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      margin: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      background: var(--blue);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+
+    .tl-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .tl-body {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* ─── PRINT STYLES ─── */
+    @media print {
+      body {
+        background: #fff;
+        color: #1a1a2e;
+        font-size: 11pt;
+      }
+
+      .toc-sidebar {
+        display: none;
+      }
+
+      .main {
+        padding: 0 30px;
+        max-width: 100%;
+      }
+
+      .cover {
+        background: #fff;
+        color: #1a1a2e;
+        margin: 0;
+      }
+
+      .cover h1,
+      .cover-tagline,
+      .cover-info-item span {
+        color: #1a1a2e !important;
+        -webkit-text-fill-color: #1a1a2e !important;
+      }
+
+      .card,
+      .diagram-container,
+      .cert-page,
+      pre {
+        background: #f8f9fa !important;
+        border-color: #dee2e6 !important;
+        box-shadow: none !important;
+      }
+
+      h2.section-h,
+      h3.sub-h,
+      .chapter-title {
+        color: #1a1a2e !important;
+      }
+
+      p,
+      li,
+      tbody td {
+        color: #333 !important;
+      }
+
+      .chapter-header {
+        page-break-before: always;
+      }
+
+      svg text {
+        fill: #1a1a2e !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- ═══════════════════════════ SIDEBAR TOC ═══════════════════════════ -->
+    <nav class="toc-sidebar" id="toc">
+      <div class="toc-logo">
+        <h2>📈 PaperBull</h2>
+        <p>BCA Final Year Project</p>
+      </div>
+      <div class="toc-section-title">Front Matter</div>
+      <a href="#cover" class="chapter">Cover Page</a>
+      <a href="#certificate" class="chapter">Certificate</a>
+      <a href="#acknowledgement" class="chapter">Acknowledgement</a>
+      <a href="#abstract" class="chapter">Abstract</a>
+
+      <div class="toc-section-title">Chapters</div>
+      <a href="#ch1" class="chapter">Chapter 1 – Introduction</a>
+      <a href="#ch1-1" class="sub">1.1 Introduction</a>
+      <a href="#ch1-2" class="sub">1.2 What the App Does</a>
+      <a href="#ch1-3" class="sub">1.3 Workflow Description</a>
+      <a href="#ch1-4" class="sub">1.4 Unique Features</a>
+      <a href="#ch1-5" class="sub">1.5–1.13 Problem & Scope</a>
+
+      <a href="#ch2" class="chapter">Chapter 2 – Literature Review</a>
+      <a href="#ch3" class="chapter">Chapter 3 – System Analysis</a>
+      <a href="#ch4" class="chapter">Chapter 4 – System Design</a>
+      <a href="#ch4-1" class="sub">4.1 Architecture</a>
+      <a href="#ch4-2" class="sub">4.2 DFD (L0, L1, L2)</a>
+      <a href="#ch4-3" class="sub">4.3 ER Diagram</a>
+      <a href="#ch4-4" class="sub">4.4 Database Design</a>
+      <a href="#ch4-5" class="sub">4.5 Data Dictionary</a>
+      <a href="#ch4-6" class="sub">4.6 UML Diagrams</a>
+      <a href="#ch4-7" class="sub">4.7 Flowcharts</a>
+
+      <a href="#ch5" class="chapter">Chapter 5 – Implementation</a>
+      <a href="#ch6" class="chapter">Chapter 6 – Testing</a>
+      <a href="#ch7" class="chapter">Chapter 7 – Results</a>
+      <a href="#ch8" class="chapter">Chapter 8 – Conclusion</a>
+      <a href="#ch9" class="chapter">Chapter 9 – Future Enhancements</a>
+      <a href="#ch10" class="chapter">Chapter 10 – References</a>
+      <a href="#ch11" class="chapter">Chapter 11 – Appendix</a>
+    </nav>
+
+    <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
+    <main class="main">
+
+      <!-- ══════════════ COVER PAGE ══════════════ -->
+      <section id="cover" class="cover">
+        <div class="cover-badge">🎓 BCA Final Year Project · 600 Marks</div>
+        <div class="cover-logo">📈</div>
+        <h1>PaperBull</h1>
+        <p class="cover-tagline">A <span>risk-free Indian Stock Market simulator</span> — trade, predict, quiz, and
+          compete without spending a single rupee.</p>
+        <div class="cover-divider"></div>
+        <div class="cover-info">
+          <div class="cover-info-item"><label>Project Title</label><span>PaperBull – Stock Market Trading
+              Simulator</span></div>
+          <div class="cover-info-item"><label>Platform</label><span>Flutter Web (NSE / BSE)</span></div>
+          <div class="cover-info-item"><label>Submitted By</label><span>Pratham Sukhadia , Tirth Prajapati</span></div>
+          <div class="cover-info-item"><label>Enrollment No.</label><span>23bca375 , 23bca319 </span></div>
+          <div class="cover-info-item"><label>Course</label><span>Bachelor of Computer Applications (BCA)</span></div>
+          <div class="cover-info-item"><label>Academic Year</label><span>2025 – 2026</span></div>
+          <div class="cover-info-item"><label>College</label><span>Smt.Chandaben Mohanbhai Patel Institute of Computer
+              Application (CMPICA) </span></div>
+          <div class="cover-info-item"><label>University</label><span>CHARUSAT</span></div>
+        </div>
+        <p class="cover-year">Under the guidance of: Meshwa Maheshwari, Department of Computer Science</p>
+      </section>
+
+      <!-- ══════════════ CERTIFICATE ══════════════ -->
+      <section id="certificate" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Certificate</span>
+          <h1 class="chapter-title">Project <span>Certificate</span></h1>
+        </div>
+        <div class="cert-page">
+          <p class="cert-title">Department of Computer Applications</p>
+          <p class="cert-sub">College Name — University Name</p>
+          <div class="cert-body">
+            <p>This is to certify that the project entitled</p>
+            <p><strong>"PaperBull – Indian Stock Market Paper Trading Platform"</strong></p>
+            <p>is a bonafide work carried out by <strong>Student Name</strong> (Enrollment No. BCA/XXXX/YYYY) in partial
+              fulfillment of the requirements for the award of the degree of <strong>Bachelor of Computer Applications
+                (BCA)</strong> during the academic year <strong>2025–2026</strong>.</p>
+            <p>The candidate has worked under our supervision and the project is found to be satisfactory and suitable
+              for submission.</p>
+          </div>
+          <div class="cert-sig">
+            <div class="cert-sig-item">
+              <div class="cert-sig-line"></div>
+              <p class="cert-sig-name">Guide Name</p>
+              <p class="cert-sig-role">Project Guide</p>
+            </div>
+            <div class="cert-sig-item">
+              <div class="cert-sig-line"></div>
+              <p class="cert-sig-name">H.O.D Name</p>
+              <p class="cert-sig-role">Head of Department</p>
+            </div>
+            <div class="cert-sig-item">
+              <div class="cert-sig-line"></div>
+              <p class="cert-sig-name">Principal Name</p>
+              <p class="cert-sig-role">Principal</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ ACKNOWLEDGEMENT ══════════════ -->
+      <section id="acknowledgement" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Acknowledgement</span>
+          <h1 class="chapter-title"><span>Acknowledgement</span></h1>
+        </div>
+        <div class="card">
+          <p>I express my profound gratitude and deep regards to my project guide <strong>Guide Name</strong> for
+            her/his exemplary guidance, monitoring, and constant encouragement throughout the course of this thesis. The
+            blessing, help, and guidance given by him/her time to time shall carry me a long way in the journey of life
+            on which I am about to embark.</p>
+          <p>I also take this opportunity to express gratitude to all of the Department faculty members for their
+            guidance during the development of the <strong>PaperBull</strong> platform. I am grateful for their constant
+            supervision, providing necessary information regarding the project, and their support in completing the
+            project.</p>
+          <p>I would like to express my gratitude toward my parents and members of my family for their kind cooperation
+            and encouragement, which helped me in the completion of this project.</p>
+          <p>Finally, I thank Google Cloud, Firebase, the Flutter community, and all the open-source contributors whose
+            packages, documentation, and tutorials made this project possible.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════ ABSTRACT ══════════════ -->
+      <section id="abstract" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Abstract</span>
+          <h1 class="chapter-title">Project <span>Abstract</span></h1>
+        </div>
+        <div class="card">
+          <p><strong>PaperBull</strong> is a production-grade, gamified Indian stock market paper trading platform built
+            on Flutter Web with a Firebase + Node.js hybrid backend. It allows users to simulate real NSE/BSE equity and
+            F&amp;O trading using virtual capital (₹1,00,000 for free users; ₹10,00,000 for premium) without any real
+            financial risk.</p>
+          <p>The system addresses a critical gap in the financial education ecosystem: most aspiring investors lack a
+            safe, realistic, and engaging environment to practice trading before committing real money. PaperBull
+            bridges this gap through an immersive web application that mirrors real brokerage platforms in UI/UX and
+            workflow.</p>
+          <p>Built on <strong>Clean Architecture</strong> principles, the frontend uses Flutter Web with Riverpod state
+            management. Market data arrives via a WebSocket + HTTP polling hybrid connected to Yahoo Finance and Alpha
+            Vantage APIs. The backend is a two-tier system: Firebase (Auth, Firestore, Cloud Functions, FCM) for
+            identity management and real-time data, and a PostgreSQL-backed Node.js/Express API for financial
+            transactions, subscription management, and analytics.</p>
+          <p><strong>Unique innovations</strong> include: a gamification engine (XP, levels, achievements), a daily
+            stock-direction prediction challenge, an educational quiz system, a three-tier access model (Free / Premium
+            / Admin), a real-time options chain viewer with Black-Scholes Greeks, and a comprehensive admin panel with
+            live platform analytics.</p>
+          <p>Technologies: Flutter 3.x, Dart, Firebase, Node.js, PostgreSQL, WebSocket, REST API, Razorpay, Riverpod,
+            Hive, GoRouter, fl_chart, OpenAPI 3.0.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">Total Screens</div>
+            <div class="value blue">28+</div>
+          </div>
+          <div class="info-card">
+            <div class="label">API Endpoints</div>
+            <div class="value accent">45+</div>
+          </div>
+          <div class="info-card">
+            <div class="label">DB Collections/Tables</div>
+            <div class="value purple">17</div>
+          </div>
+          <div class="info-card">
+            <div class="label">User Tiers</div>
+            <div class="value blue">3</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 1 ══════════════ -->
+      <section id="ch1" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 1</span>
+          <h1 class="chapter-title">Introduction</h1>
+        </div>
+
+        <h2 class="section-h" id="ch1-1">1.1 Introduction</h2>
+        <p>The Indian financial market — comprising the NSE (National Stock Exchange) and BSE (Bombay Stock Exchange) —
+          is one of the world's largest, yet retail participation remains below 10% of the adult population. A key
+          barrier is the fear of financial loss during the learning phase. PaperBull is a Flutter Web application that
+          eliminates this barrier by providing a zero-risk, gamified stock market simulator.</p>
+        <p>The platform mirrors real-world brokerage software (Zerodha Kite, Groww, Upstox) in functionality and
+          workflow while adding educational and gamification layers that make learning engaging. Users simulate equity
+          delivery, intraday, and F&amp;O trades; build and track virtual portfolios; compete on leaderboards; and earn
+          XP points through trading, predictions, and quizzes.</p>
+
+        <h2 class="section-h" id="ch1-2">1.2 Detailed Explanation of What the Application Does</h2>
+        <div class="card">
+          <div class="card-title">Core Functional Modules</div>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon">🏦</span>
+              <div class="fi-title">Paper Trading Engine</div>
+              <div class="fi-desc">Equity intraday, delivery &amp; F&amp;O orders (market, limit, stop-loss) against
+                live/delayed NSE/BSE data.</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">📊</span>
+              <div class="fi-title">Live Market Watch</div>
+              <div class="fi-desc">Real-time price tickers, candlestick charts, top gainers/losers, indices, and sector
+                filters.</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">💼</span>
+              <div class="fi-title">Portfolio Manager</div>
+              <div class="fi-desc">Holdings, P&amp;L calculations, sector allocation donut chart, performance history,
+                and PDF reports (Premium).</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">🔮</span>
+              <div class="fi-title">Prediction Arena</div>
+              <div class="fi-desc">Daily up/down directional predictions on stocks resolved at market close. Accuracy
+                tracking and streaks.</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">📝</span>
+              <div class="fi-title">Quiz System</div>
+              <div class="fi-desc">MCQ quizzes on trading concepts, market terminology, and financial literacy with XP
+                rewards.</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">🏆</span>
+              <div class="fi-title">Gamification Engine</div>
+              <div class="fi-desc">XP points, level-up system, achievements/badges, and competitive leaderboards.</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">⚙️</span>
+              <div class="fi-title">Admin Panel</div>
+              <div class="fi-desc">User management, broadcast notifications, analytics dashboard, quiz content
+                management, system logs.</div>
+            </div>
+            <div class="feature-item"><span class="fi-icon">💎</span>
+              <div class="fi-title">Premium Subscription</div>
+              <div class="fi-desc">Razorpay-integrated monthly (₹299) / yearly (₹2,499) subscription unlocking F&amp;O,
+                real-time data &amp; analytics.</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-h" id="ch1-3">1.3 Operational Workflow Description</h2>
+        <p>A new user registers with email + phone, completes OTP verification, and receives ₹1,00,000 virtual capital.
+          They browse the Market Watch screen populated with 50+ NSE/BSE stocks updated every 5 seconds (15-20 min
+          delayed for free tier). On tapping a stock, a detailed screen shows candlestick charts, fundamentals, and a
+          Buy/Sell bottom sheet. Orders are validated for sufficient balance, submitted to the backend, matched against
+          current prices, and reflected in the portfolio. At day end, intraday positions are auto squared-off and daily
+          P&amp;L is computed. Each trade, quiz attempt, and correct prediction credits XP, contributing to level
+          progression and achievement unlocks.</p>
+
+        <h2 class="section-h" id="ch1-4">1.4 Unique Features and Innovations</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">Architecture</div>
+            <div class="value blue" style="font-size:14px">Clean Arch + Riverpod</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Real-Time Transport</div>
+            <div class="value accent" style="font-size:14px">WebSocket + Polling</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Gamification Level Formula</div>
+            <div class="value purple" style="font-size:14px">floor(√(XP/100))</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Multi-Tier RBAC</div>
+            <div class="value blue" style="font-size:14px">Free / Premium / Admin</div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>WebSocket Auto-Reconnect with Exponential Backoff</strong> — reconnect delay doubles on each
+            failure (2s, 4s, 8s…) up to 5 attempts before HTTP polling fallback.</li>
+          <li><strong>Options Chain with Greeks</strong> — Delta, Gamma, Theta, Vega, and IV displayed per strike for
+            NIFTY/BANKNIFTY, exclusive to premium users.</li>
+          <li><strong>Gamification-Driven Learning</strong> — XP earned from every trade, quiz, and prediction; Level =
+            floor(√(XP/100)); badges awarded by Cloud Function triggers.</li>
+          <li><strong>Multi-Level Cache</strong> — In-memory (2s TTL) → Hive local DB (24h TTL) → IndexedDB web cache
+            (7d TTL) with graceful fallback to simulated prices when market is closed.</li>
+          <li><strong>Cloud Sync via Sync Codes</strong> — 8-character unique codes let users restore their portfolio
+            across devices without replicating sensitive data.</li>
+        </ul>
+
+        <h2 class="section-h" id="ch1-5">1.5 Problem Statement</h2>
+        <p>Over 95% of first-time retail investors in India incur losses within the first year due to lack of practical
+          trading experience and financial literacy. Real broker platforms provide no "practice mode," forcing beginners
+          to risk real money while learning. There exists no free, feature-complete, gamified Indian market simulator
+          that combines paper trading, options, predictions, quizzes, and leaderboard competition in a single platform.
+        </p>
+
+        <h2 class="section-h">1.6 Need of the System</h2>
+        <ul>
+          <li>Safe, risk-free environment for practicing equity and F&amp;O strategies.</li>
+          <li>Educational quizzes to build financial literacy in an engaging format.</li>
+          <li>Competitive element (leaderboard) to sustain engagement.</li>
+          <li>Admin oversight to maintain content quality and platform integrity.</li>
+          <li>Accessible via web browser — no app installation required.</li>
+        </ul>
+
+        <h2 class="section-h">1.7 Objectives</h2>
+        <ul>
+          <li>Develop a fully functional Flutter Web paper trading simulator for NSE/BSE equities and F&amp;O.</li>
+          <li>Implement a three-tier role-based access system (Free, Premium, Admin).</li>
+          <li>Integrate WebSocket-based real-time (or near-real-time) market data with multi-level caching.</li>
+          <li>Build an educational quiz and prediction module with gamification rewards.</li>
+          <li>Provide a comprehensive admin panel for user and content management.</li>
+          <li>Ensure production-grade security via Firebase Auth, JWT, Firestore Security Rules, and Flutter Secure
+            Storage.</li>
+        </ul>
+
+        <h2 class="section-h">1.8 Scope</h2>
+        <p>The scope covers 50+ NSE/BSE stocks, full equity order lifecycle (place/modify/cancel), intraday auto
+          square-off, F&amp;O simulation for Index options (NIFTY/BANKNIFTY), portfolio analytics, prediction arena,
+          quiz module, gamification (XP/levels/badges), leaderboard, and an admin panel. The platform targets Indian
+          users via Flutter Web, with future roadmap for native Android/iOS apps.</p>
+
+        <h2 class="section-h">1.9 Limitations</h2>
+        <ul>
+          <li>Market data on free tier is delayed 15–20 minutes (Yahoo Finance unofficial API).</li>
+          <li>F&amp;O module supports Index options only (NIFTY, BANKNIFTY) initially.</li>
+          <li>Virtual capital resets are manual — no automatic portfolio reset feature.</li>
+          <li>No real currency exchange; purely educational simulation.</li>
+          <li>Complex corporate actions (rights, splits, bonuses) are not automated.</li>
+        </ul>
+
+        <h2 class="section-h">1.10 Existing System</h2>
+        <p>Existing platforms such as <em>Moneybhai</em> (Moneycontrol), <em>MarketWatch Virtual Stock Exchange</em>,
+          and <em>HowTheMarketWorks</em> offer basic paper trading. However, they lack modern UI/UX, gamification,
+          F&amp;O simulation, mobile-first design, and Indian market depth coverage. Domestic broker "demo modes" are
+          limited and time-restricted.</p>
+
+        <h2 class="section-h">1.11 Drawbacks of Existing Systems</h2>
+        <ul>
+          <li>Outdated UI not optimized for mobile/web interaction.</li>
+          <li>No gamification to sustain long-term engagement.</li>
+          <li>No quiz or prediction modules for active learning.</li>
+          <li>Limited to equity; no F&amp;O simulation.</li>
+          <li>No admin panel or user management.</li>
+          <li>No real-time or near-real-time price feeds.</li>
+        </ul>
+
+        <h2 class="section-h">1.12 Proposed System</h2>
+        <p>PaperBull proposes a comprehensive, modern, gamified paper trading platform built on Flutter Web with a
+          Firebase/Node.js hybrid backend. It addresses all identified drawbacks through WebSocket real-time data, Clean
+          Architecture, Riverpod state management, multi-tier subscription, Options chain, gamification, educational
+          quiz, cloud sync, and an admin dashboard — all accessible via a single web URL without installation.</p>
+
+        <h2 class="section-h">1.13 Advantages of the Proposed System</h2>
+        <ul>
+          <li>Zero financial risk — purely virtual capital.</li>
+          <li>Realistic trading simulation matching actual broker workflows.</li>
+          <li>Gamification sustains engagement and builds daily habits.</li>
+          <li>Educational content (quiz + predictions) builds financial literacy.</li>
+          <li>Responsive Flutter Web — works on desktop, tablet, and mobile browsers.</li>
+          <li>Admin panel enables content governance and user management.</li>
+          <li>Three-tier subscription monetization ensures project sustainability.</li>
+        </ul>
+      </section>
+
+      <!-- ══════════════ CHAPTER 2 ══════════════ -->
+      <section id="ch2" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 2</span>
+          <h1 class="chapter-title">Literature <span>Review</span></h1>
+        </div>
+        <div class="card">
+          <div class="card-title">Comparative Analysis of Existing Paper Trading Platforms</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Market Coverage</th>
+                  <th>F&O</th>
+                  <th>Gamification</th>
+                  <th>Real-Time Data</th>
+                  <th>Mobile Web</th>
+                  <th>Admin Panel</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PaperBull</strong> (Proposed)</td>
+                  <td>NSE/BSE (50+)</td>
+                  <td>✅ Index Options</td>
+                  <td>✅ Full XP/Badges</td>
+                  <td>✅ WebSocket</td>
+                  <td>✅ Flutter Web</td>
+                  <td>✅ Comprehensive</td>
+                </tr>
+                <tr>
+                  <td>Moneybhai (Moneycontrol)</td>
+                  <td>NSE/BSE</td>
+                  <td>❌</td>
+                  <td>Limited</td>
+                  <td>Delayed</td>
+                  <td>Partial</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                  <td>MarketWatch VSE</td>
+                  <td>NYSE/NASDAQ</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>Delayed</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                  <td>Zerodha Varsity Paper</td>
+                  <td>NSE</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                  <td>Real-time</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                  <td>HowTheMarketWorks</td>
+                  <td>NYSE/NASDAQ</td>
+                  <td>Limited</td>
+                  <td>✅ Basic</td>
+                  <td>Delayed</td>
+                  <td>❌</td>
+                  <td>Limited</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2 class="section-h">2.1 Technology Comparison</h2>
+        <div class="card">
+          <div class="card-title">Frontend Framework Evaluation</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Framework</th>
+                  <th>Cross-Platform</th>
+                  <th>Performance</th>
+                  <th>Real-Time UI</th>
+                  <th>Developer Productivity</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Flutter Web</strong></td>
+                  <td>Web + Mobile + Desktop</td>
+                  <td>Excellent (Skia)</td>
+                  <td>Excellent (Streams)</td>
+                  <td>High (Dart)</td>
+                  <td>✅ <strong>Selected</strong></td>
+                </tr>
+                <tr>
+                  <td>React.js</td>
+                  <td>Web only</td>
+                  <td>Good</td>
+                  <td>Good (hooks)</td>
+                  <td>High</td>
+                  <td>Rejected</td>
+                </tr>
+                <tr>
+                  <td>Angular</td>
+                  <td>Web only</td>
+                  <td>Good</td>
+                  <td>Good (RxJS)</td>
+                  <td>Medium</td>
+                  <td>Rejected</td>
+                </tr>
+                <tr>
+                  <td>Vue.js</td>
+                  <td>Web only</td>
+                  <td>Good</td>
+                  <td>Good</td>
+                  <td>High</td>
+                  <td>Rejected</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-h">2.2 State Management Evaluation</h3>
+        <p>Four state management solutions were evaluated for Flutter: Bloc, GetX, Provider, and Riverpod. Bloc was
+          rejected due to excessive boilerplate. GetX was rejected due to poor testability and implicit global state. A
+          <strong>Provider + Riverpod hybrid</strong> was selected — Provider for simple, localized UI state (theme
+          toggles, form state) and Riverpod StateNotifiers for complex business logic domains (market data, trading,
+          portfolio). Riverpod's compile-time safety and excellent DevTools integration support were decisive factors.
+        </p>
+
+        <h3 class="sub-h">2.3 Backend Architecture Evaluation</h3>
+        <p>A pure Firebase approach offers zero DevOps overhead but lacks ACID compliance for financial transactions and
+          complex SQL analytics. A pure custom backend offers full control but increases development time significantly.
+          The <strong>Firebase + Custom Backend Hybrid</strong> was selected: Firebase handles auth, real-time Firestore
+          sync, push notifications, and file storage; PostgreSQL-backed Node.js handles payment records, subscription
+          management, and analytical queries where ACID guarantees matter.</p>
+
+        <h3 class="sub-h">2.4 Industry Relevance</h3>
+        <p>SEBI's investor awareness initiatives stress the importance of financial literacy before market
+          participation. Global fintech trends show gamification (used by Duolingo, Robinhood) increases daily active
+          use by 3–5×. Flutter's adoption in production-grade fintech apps (Nubank, Hamilton Lane) validates the
+          technology choice. India's paper trading TAM (target addressable market) is estimated at 150M+ potential users
+          aged 18–35.</p>
+      </section>
+
+      <!-- ══════════════ CHAPTER 3 ══════════════ -->
+      <section id="ch3" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 3</span>
+          <h1 class="chapter-title">System <span>Analysis</span></h1>
+        </div>
+
+        <h2 class="section-h">3.1 Feasibility Study</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">Technical Feasibility</div>
+            <div class="value accent" style="font-size:15px">✅ Feasible</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Flutter Web is production-ready. Firebase
+              provides free-tier backend. Yahoo Finance/Alpha Vantage APIs are available. All technologies are
+              open-source and well-documented.</p>
+          </div>
+          <div class="info-card">
+            <div class="label">Economic Feasibility</div>
+            <div class="value blue" style="font-size:15px">✅ Feasible</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Month 1–3: $0 cost (Firebase free tier).
+              Month 4+: $50–100/month. Break-even at 17 premium subscribers. Premium pricing at ₹299/month is
+              competitive.</p>
+          </div>
+          <div class="info-card">
+            <div class="label">Operational Feasibility</div>
+            <div class="value purple" style="font-size:15px">✅ Feasible</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Target users are tech-savvy
+              students/professionals. Browser-based Flutter Web requires zero installation. Admin operations are
+              UI-driven via the admin panel.</p>
+          </div>
+          <div class="info-card">
+            <div class="label">Time Feasibility</div>
+            <div class="value accent" style="font-size:15px">✅ Feasible</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:8px">6-month timeline with monthly milestones.
+              Clean Architecture and code generation reduce development time. MVP achievable by Month 3.</p>
+          </div>
+        </div>
+
+        <h2 class="section-h">3.2 Requirements Analysis</h2>
+        <h3 class="sub-h">Functional Requirements</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Requirement</th>
+                <th>Priority</th>
+                <th>Module</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FR-01</td>
+                <td>User registration with email + phone OTP verification</td>
+                <td>High</td>
+                <td>Auth</td>
+              </tr>
+              <tr>
+                <td>FR-02</td>
+                <td>JWT-based login with refresh token rotation</td>
+                <td>High</td>
+                <td>Auth</td>
+              </tr>
+              <tr>
+                <td>FR-03</td>
+                <td>Browse and search 50+ NSE/BSE stocks</td>
+                <td>High</td>
+                <td>Market</td>
+              </tr>
+              <tr>
+                <td>FR-04</td>
+                <td>Place market, limit, and stop-loss orders</td>
+                <td>High</td>
+                <td>Trading</td>
+              </tr>
+              <tr>
+                <td>FR-05</td>
+                <td>Real-time portfolio P&amp;L calculation</td>
+                <td>High</td>
+                <td>Portfolio</td>
+              </tr>
+              <tr>
+                <td>FR-06</td>
+                <td>F&amp;O (Futures &amp; Options) trading with option chain</td>
+                <td>Medium</td>
+                <td>F&amp;O (Premium)</td>
+              </tr>
+              <tr>
+                <td>FR-07</td>
+                <td>Daily stock direction predictions with result resolution</td>
+                <td>Medium</td>
+                <td>Predictions</td>
+              </tr>
+              <tr>
+                <td>FR-08</td>
+                <td>MCQ quiz on financial literacy</td>
+                <td>Medium</td>
+                <td>Quiz</td>
+              </tr>
+              <tr>
+                <td>FR-09</td>
+                <td>XP, leveling, and achievement badge system</td>
+                <td>Medium</td>
+                <td>Gamification</td>
+              </tr>
+              <tr>
+                <td>FR-10</td>
+                <td>Admin: user management, analytics, notifications</td>
+                <td>High</td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <td>FR-11</td>
+                <td>Razorpay payment integration for premium subscription</td>
+                <td>Medium</td>
+                <td>Payments</td>
+              </tr>
+              <tr>
+                <td>FR-12</td>
+                <td>Cloud sync via 8-character unique sync codes</td>
+                <td>Low</td>
+                <td>Sync</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub-h">Non-Functional Requirements</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Requirement</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NFR-01</td>
+                <td>Initial page load time</td>
+                <td>&lt; 3 seconds</td>
+              </tr>
+              <tr>
+                <td>NFR-02</td>
+                <td>API response time (P95)</td>
+                <td>&lt; 500ms</td>
+              </tr>
+              <tr>
+                <td>NFR-03</td>
+                <td>Real-time update latency</td>
+                <td>&lt; 100ms</td>
+              </tr>
+              <tr>
+                <td>NFR-04</td>
+                <td>UI frame rate</td>
+                <td>Stable 60 FPS</td>
+              </tr>
+              <tr>
+                <td>NFR-05</td>
+                <td>Security: password hashing</td>
+                <td>Bcrypt, cost=12</td>
+              </tr>
+              <tr>
+                <td>NFR-06</td>
+                <td>Security: token expiry</td>
+                <td>JWT: 15 min; Refresh: 7 days</td>
+              </tr>
+              <tr>
+                <td>NFR-07</td>
+                <td>Data availability (Firestore)</td>
+                <td>99.9% SLA</td>
+              </tr>
+              <tr>
+                <td>NFR-08</td>
+                <td>Disaster recovery (RPO/RTO)</td>
+                <td>1 hour</td>
+              </tr>
+              <tr>
+                <td>NFR-09</td>
+                <td>OTP validity window</td>
+                <td>5 minutes, max 3 attempts</td>
+              </tr>
+              <tr>
+                <td>NFR-10</td>
+                <td>Rate limiting</td>
+                <td>100 req/min per user</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 4 ══════════════ -->
+      <section id="ch4" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 4</span>
+          <h1 class="chapter-title">System <span>Design</span></h1>
+        </div>
+
+        <h2 class="section-h" id="ch4-1">4.1 System Architecture</h2>
+        <div class="card">
+          <p>PaperBull follows a <strong>Clean Architecture</strong> pattern (Presentation → Domain → Data) on the
+            client side, with a <strong>Firebase + Custom REST API Hybrid</strong> on the server side. The architecture
+            separates concerns across five distinct layers:</p>
+          <ul>
+            <li><strong>Presentation Layer</strong>: Flutter widgets, Riverpod providers, GoRouter navigation,
+              screen-level state.</li>
+            <li><strong>Domain Layer</strong>: Pure Dart entities, abstract repository interfaces, use case classes —
+              zero framework dependencies.</li>
+            <li><strong>Data Layer</strong>: Repository implementations, remote data sources (REST/WebSocket/Firestore),
+              local data sources (Hive, SecureStorage), and DTO mapping.</li>
+            <li><strong>Firebase Backend</strong>: Authentication, Firestore real-time database, Cloud Functions, Cloud
+              Messaging, Storage.</li>
+            <li><strong>Custom Backend</strong>: Node.js/Express REST API, PostgreSQL for financial data, Redis cache
+              (optional), external market data APIs.</li>
+          </ul>
+        </div>
+        <div class="diagram-container">
+          <svg viewBox="0 0 900 480" width="100%" xmlns="http://www.w3.org/2000/svg"
+            style="font-family:Inter,sans-serif">
+            <!-- Client -->
+            <rect x="20" y="20" width="340" height="440" rx="12" fill="#1E293B" stroke="#2D3F5A" stroke-width="1.5" />
+            <text x="190" y="46" text-anchor="middle" fill="#3B82F6" font-size="13" font-weight="700">FLUTTER WEB
+              CLIENT</text>
+            <!-- Presentation -->
+            <rect x="36" y="60" width="308" height="70" rx="8" fill="#243043" />
+            <text x="190" y="80" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="600">PRESENTATION
+              LAYER</text>
+            <text x="190" y="97" text-anchor="middle" fill="#E2E8F0" font-size="10">Screens · Widgets · Riverpod
+              Providers · GoRouter</text>
+            <text x="190" y="113" text-anchor="middle" fill="#64748B" font-size="10">Dark/Light Theme · Responsive
+              Layout</text>
+            <!-- Domain -->
+            <rect x="36" y="142" width="308" height="60" rx="8" fill="#243043" />
+            <text x="190" y="162" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="600">DOMAIN
+              LAYER</text>
+            <text x="190" y="178" text-anchor="middle" fill="#E2E8F0" font-size="10">Entities · Abstract Repositories ·
+              Use Cases</text>
+            <text x="190" y="193" text-anchor="middle" fill="#64748B" font-size="10">(Pure Dart — No Framework
+              Dependencies)</text>
+            <!-- Data -->
+            <rect x="36" y="214" width="308" height="70" rx="8" fill="#243043" />
+            <text x="190" y="234" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="600">DATA LAYER</text>
+            <text x="190" y="251" text-anchor="middle" fill="#E2E8F0" font-size="10">Repository Impls · DTOs · Remote DS
+              · Local DS</text>
+            <text x="190" y="266" text-anchor="middle" fill="#64748B" font-size="10">Hive Cache · Flutter
+              SecureStorage</text>
+            <!-- Services -->
+            <rect x="36" y="296" width="308" height="60" rx="8" fill="#243043" />
+            <text x="190" y="316" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="600">CORE
+              SERVICES</text>
+            <text x="190" y="333" text-anchor="middle" fill="#E2E8F0" font-size="10">ApiService · AuthService ·
+              WebSocketService</text>
+            <text x="190" y="349" text-anchor="middle" fill="#64748B" font-size="10">CacheService · EncryptionService ·
+              AnalyticsService</text>
+            <!-- Arrows between layers -->
+            <path d="M190 130 L190 142" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arr)" />
+            <path d="M190 202 L190 214" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arr)" />
+            <path d="M190 284 L190 296" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arr)" />
+            <!-- Firebase -->
+            <rect x="520" y="20" width="180" height="200" rx="12" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5" />
+            <text x="610" y="46" text-anchor="middle" fill="#F59E0B" font-size="12" font-weight="700">FIREBASE</text>
+            <rect x="536" y="58" width="148" height="30" rx="6" fill="#243043" />
+            <text x="610" y="78" text-anchor="middle" fill="#E2E8F0" font-size="10">Authentication (OTP + Email)</text>
+            <rect x="536" y="96" width="148" height="30" rx="6" fill="#243043" />
+            <text x="610" y="116" text-anchor="middle" fill="#E2E8F0" font-size="10">Firestore (Real-time DB)</text>
+            <rect x="536" y="134" width="148" height="30" rx="6" fill="#243043" />
+            <text x="610" y="154" text-anchor="middle" fill="#E2E8F0" font-size="10">Cloud Functions</text>
+            <rect x="536" y="172" width="148" height="30" rx="6" fill="#243043" />
+            <text x="610" y="192" text-anchor="middle" fill="#E2E8F0" font-size="10">FCM + Storage</text>
+            <!-- Custom API -->
+            <rect x="720" y="20" width="160" height="200" rx="12" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="800" y="46" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700">CUSTOM API</text>
+            <rect x="736" y="58" width="128" height="30" rx="6" fill="#243043" />
+            <text x="800" y="78" text-anchor="middle" fill="#E2E8F0" font-size="10">Node.js/Express</text>
+            <rect x="736" y="96" width="128" height="30" rx="6" fill="#243043" />
+            <text x="800" y="116" text-anchor="middle" fill="#E2E8F0" font-size="10">PostgreSQL (ACID)</text>
+            <rect x="736" y="134" width="128" height="30" rx="6" fill="#243043" />
+            <text x="800" y="154" text-anchor="middle" fill="#E2E8F0" font-size="10">Payments / Subscriptions</text>
+            <rect x="736" y="172" width="128" height="30" rx="6" fill="#243043" />
+            <text x="800" y="192" text-anchor="middle" fill="#E2E8F0" font-size="10">Market Data APIs</text>
+            <!-- Market Data Sources -->
+            <rect x="520" y="260" width="360" height="100" rx="12" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.5" />
+            <text x="700" y="283" text-anchor="middle" fill="#8B5CF6" font-size="12" font-weight="700">MARKET DATA
+              SOURCES</text>
+            <rect x="536" y="294" width="100" height="52" rx="6" fill="#243043" />
+            <text x="586" y="320" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">Yahoo
+              Finance</text>
+            <text x="586" y="336" text-anchor="middle" fill="#64748B" font-size="9">Primary (Free)</text>
+            <rect x="648" y="294" width="100" height="52" rx="6" fill="#243043" />
+            <text x="698" y="320" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">Alpha
+              Vantage</text>
+            <text x="698" y="336" text-anchor="middle" fill="#64748B" font-size="9">Secondary</text>
+            <rect x="760" y="294" width="104" height="52" rx="6" fill="#243043" />
+            <text x="812" y="320" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">NSE/BSE
+              Official</text>
+            <text x="812" y="336" text-anchor="middle" fill="#64748B" font-size="9">Future Roadmap</text>
+            <!-- Connections from client to backends -->
+            <path d="M360 100 L520 80" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3"
+              marker-end="url(#arr-yellow)" />
+            <path d="M360 170 L720 170" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5,3"
+              marker-end="url(#arr-green)" />
+            <!-- WebSocket label -->
+            <text x="430" y="155" fill="#10B981" font-size="9">WebSocket + REST</text>
+            <!-- Firebase label -->
+            <text x="415" y="85" fill="#F59E0B" font-size="9">Firestore SDK</text>
+            <!-- Arrows -->
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#2563EB" />
+              </marker>
+              <marker id="arr-yellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#F59E0B" />
+              </marker>
+              <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#10B981" />
+              </marker>
+            </defs>
+          </svg>
+          <div class="diagram-caption">Figure 4.1 – PaperBull System Architecture (Clean Architecture + Firebase/Node.js
+            Hybrid)</div>
+        </div>
+
+        <!-- 4.2 DFD -->
+        <h2 class="section-h" id="ch4-2">4.2 Data Flow Diagram (DFD)</h2>
+        <h3 class="sub-h">Level 0 – Context Diagram</h3>
+        <div class="diagram-container">
+          <svg viewBox="0 0 700 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- External entities -->
+            <rect x="20" y="100" width="110" height="50" rx="8" fill="#243043" stroke="#2D3F5A" />
+            <text x="75" y="120" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">User</text>
+            <text x="75" y="138" text-anchor="middle" fill="#94A3B8" font-size="9">(Free / Premium)</text>
+            <rect x="570" y="60" width="110" height="50" rx="8" fill="#243043" stroke="#2D3F5A" />
+            <text x="625" y="83" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">Market Data</text>
+            <text x="625" y="98" text-anchor="middle" fill="#94A3B8" font-size="9">API Providers</text>
+            <rect x="570" y="160" width="110" height="50" rx="8" fill="#243043" stroke="#2D3F5A" />
+            <text x="625" y="183" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="600">Payment</text>
+            <text x="625" y="198" text-anchor="middle" fill="#94A3B8" font-size="9">Gateway (Razorpay)</text>
+            <!-- Central Process -->
+            <ellipse cx="330" cy="130" rx="130" ry="70" fill="#1E3A5F" stroke="#2563EB" stroke-width="2" />
+            <text x="330" y="124" text-anchor="middle" fill="#3B82F6" font-size="14" font-weight="700">PaperBull</text>
+            <text x="330" y="142" text-anchor="middle" fill="#E2E8F0" font-size="11">Trading Platform</text>
+            <!-- Arrows -->
+            <path d="M130 125 L200 125" stroke="#10B981" stroke-width="1.5" marker-end="url(#a1)" />
+            <text x="158" y="118" fill="#94A3B8" font-size="9">Login, Orders, Predictions</text>
+            <path d="M200 135 L130 135" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#a2)" />
+            <text x="143" y="150" fill="#94A3B8" font-size="9">Portfolio, Prices, XP</text>
+            <path d="M460 100 L570 80" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#a3)" />
+            <text x="490" y="82" fill="#94A3B8" font-size="9">Price Requests</text>
+            <path d="M570 95 L460 110" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#a3)" />
+            <text x="490" y="117" fill="#94A3B8" font-size="9">OHLCV Data</text>
+            <path d="M460 150 L570 175" stroke="#10B981" stroke-width="1.5" marker-end="url(#a1)" />
+            <text x="488" y="170" fill="#94A3B8" font-size="9">Payment Init</text>
+            <path d="M570 185 L460 160" stroke="#10B981" stroke-width="1.5" marker-end="url(#a1)" />
+            <text x="490" y="200" fill="#94A3B8" font-size="9">Confirmation</text>
+            <defs>
+              <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#10B981" />
+              </marker>
+              <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#8B5CF6" />
+              </marker>
+              <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#F59E0B" />
+              </marker>
+            </defs>
+          </svg>
+          <div class="diagram-caption">Figure 4.2 – Level 0 DFD (Context Diagram)</div>
+        </div>
+
+        <h3 class="sub-h">Level 1 DFD</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+ ┌─────────────┐     Registration/Login      ┌──────────────────────────┐
+ │    USER     │ ─────────────────────────▶  │  1.0  AUTH MODULE        │
+ └─────────────┘                             │  (Firebase Auth + JWT)   │
+        │                                    └──────────┬───────────────┘
+        │ Stock Browse / Search                         │ Validated Session
+        ▼                                               ▼
+ ┌──────────────────────┐              ┌─────────────────────────────────┐
+ │  2.0  MARKET MODULE  │◀─────────────│         User Datastore          │
+ │  (Price Fetch, Chart)│              │  (Firestore users collection)   │
+ └──────────┬───────────┘              └─────────────────────────────────┘
+            │ Price Data                          ▲
+            ▼                                     │ Portfolio Updates
+ ┌──────────────────────┐              ┌──────────┴───────────────────────┐
+ │  3.0 TRADING MODULE  │─────────────▶│  4.0  PORTFOLIO MODULE           │
+ │  (Order Matching)    │  Order Exec  │  (Holdings, P&L, Performance)    │
+ └──────────┬───────────┘              └─────────────────────────────────┘
+            │
+            ├──────────▶ 5.0  GAMIFICATION (XP, Badges, Leaderboard)
+            │
+            ├──────────▶ 6.0  PREDICTION MODULE (Direction, Streak)
+            │
+            └──────────▶ 7.0  ADMIN MODULE (Users, Analytics, Logs)
+    </pre>
+          <div class="diagram-caption">Figure 4.3 – Level 1 DFD</div>
+        </div>
+
+        <h3 class="sub-h">Level 2 DFD – Trading Module (Process 3.0)</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+ USER ──────▶ [3.1 Validate Order]
+                    │  ✓ valid
+                    ▼
+              [3.2 Check Balance]  ◀────── D1: User Datastore (capital)
+                    │  ✓ sufficient
+                    ▼
+              [3.3 Order Type?]
+                 /         \
+          MARKET           LIMIT/STOPLOSS
+             │                   │
+             ▼                   ▼
+       [3.4 Execute       [3.5 Store in
+        Immediately]       Order Queue]
+             │                   │
+             └─────────┬─────────┘
+                       │
+                       ▼
+              [3.6 Update Portfolio]  ─────▶ D2: orders (Firestore)
+                       │                ──▶ D3: portfolios (Firestore)
+                       ▼
+              [3.7 Award XP]  ──────────▶ D4: users (xp, totalTrades)
+                       │
+                       ▼
+              [3.8 Send Notification]  ──▶ Firebase FCM
+    </pre>
+          <div class="diagram-caption">Figure 4.4 – Level 2 DFD (Trading Module)</div>
+        </div>
+
+        <!-- 4.3 ER DIAGRAM -->
+        <h2 class="section-h" id="ch4-3">4.3 Entity-Relationship Diagram</h2>
+        <div class="diagram-container">
+          <svg viewBox="0 0 900 560" width="100%" xmlns="http://www.w3.org/2000/svg"
+            style="font-family:Inter,sans-serif">
+            <!-- USERS entity -->
+            <rect x="30" y="40" width="160" height="220" rx="8" fill="#1E293B" stroke="#2563EB" stroke-width="2" />
+            <rect x="30" y="40" width="160" height="28" rx="8" fill="#1E3A5F" />
+            <text x="110" y="58" text-anchor="middle" fill="#3B82F6" font-size="12" font-weight="700">USERS</text>
+            <text x="46" y="84" fill="#10B981" font-size="10" font-weight="600">PK userId</text>
+            <text x="46" y="100" fill="#E2E8F0" font-size="10">email</text>
+            <text x="46" y="116" fill="#E2E8F0" font-size="10">phone</text>
+            <text x="46" y="132" fill="#E2E8F0" font-size="10">tier (free|premium|admin)</text>
+            <text x="46" y="148" fill="#E2E8F0" font-size="10">xp, level</text>
+            <text x="46" y="164" fill="#E2E8F0" font-size="10">virtualCapital</text>
+            <text x="46" y="180" fill="#E2E8F0" font-size="10">accountStatus</text>
+            <text x="46" y="196" fill="#E2E8F0" font-size="10">syncCode</text>
+            <text x="46" y="212" fill="#E2E8F0" font-size="10">createdAt, updatedAt</text>
+            <text x="46" y="228" fill="#E2E8F0" font-size="10">subscription{}</text>
+            <text x="46" y="244" fill="#E2E8F0" font-size="10">notifications{}</text>
+
+            <!-- ORDERS entity -->
+            <rect x="270" y="40" width="165" height="210" rx="8" fill="#1E293B" stroke="#8B5CF6" stroke-width="2" />
+            <rect x="270" y="40" width="165" height="28" rx="8" fill="#2D1B69" />
+            <text x="352" y="58" text-anchor="middle" fill="#8B5CF6" font-size="12" font-weight="700">ORDERS</text>
+            <text x="286" y="84" fill="#10B981" font-size="10" font-weight="600">PK orderId</text>
+            <text x="286" y="100" fill="#F59E0B" font-size="10" font-weight="600">FK userId</text>
+            <text x="286" y="116" fill="#E2E8F0" font-size="10">symbol, exchange</text>
+            <text x="286" y="132" fill="#E2E8F0" font-size="10">orderType (market|limit|SL)</text>
+            <text x="286" y="148" fill="#E2E8F0" font-size="10">side (buy|sell)</text>
+            <text x="286" y="164" fill="#E2E8F0" font-size="10">tradingMode</text>
+            <text x="286" y="180" fill="#E2E8F0" font-size="10">quantity, price</text>
+            <text x="286" y="196" fill="#E2E8F0" font-size="10">status, executedPrice</text>
+            <text x="286" y="212" fill="#E2E8F0" font-size="10">placedAt, executedAt</text>
+            <text x="286" y="228" fill="#E2E8F0" font-size="10">rejectionReason</text>
+
+            <!-- PORTFOLIOS entity -->
+            <rect x="510" y="40" width="160" height="190" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="2" />
+            <rect x="510" y="40" width="160" height="28" rx="8" fill="#064E3B" />
+            <text x="590" y="58" text-anchor="middle" fill="#10B981" font-size="12" font-weight="700">PORTFOLIOS</text>
+            <text x="526" y="84" fill="#10B981" font-size="10" font-weight="600">PK positionId</text>
+            <text x="526" y="100" fill="#F59E0B" font-size="10" font-weight="600">FK userId</text>
+            <text x="526" y="116" fill="#E2E8F0" font-size="10">symbol, exchange</text>
+            <text x="526" y="132" fill="#E2E8F0" font-size="10">quantity, buyPrice</text>
+            <text x="526" y="148" fill="#E2E8F0" font-size="10">currentPrice</text>
+            <text x="526" y="164" fill="#E2E8F0" font-size="10">investedValue</text>
+            <text x="526" y="180" fill="#E2E8F0" font-size="10">pnl, pnlPercent</text>
+            <text x="526" y="196" fill="#E2E8F0" font-size="10">trades[] (sub-array)</text>
+            <text x="526" y="212" fill="#E2E8F0" font-size="10">buyDate, lastUpdated</text>
+
+            <!-- PREDICTIONS entity -->
+            <rect x="750" y="40" width="140" height="180" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="2" />
+            <rect x="750" y="40" width="140" height="28" rx="8" fill="#451A03" />
+            <text x="820" y="58" text-anchor="middle" fill="#F59E0B" font-size="12" font-weight="700">PREDICTIONS</text>
+            <text x="766" y="84" fill="#10B981" font-size="10" font-weight="600">PK predictionId</text>
+            <text x="766" y="100" fill="#F59E0B" font-size="10" font-weight="600">FK userId</text>
+            <text x="766" y="116" fill="#E2E8F0" font-size="10">symbol</text>
+            <text x="766" y="132" fill="#E2E8F0" font-size="10">direction (up|down)</text>
+            <text x="766" y="148" fill="#E2E8F0" font-size="10">result (pending|✓|✗)</text>
+            <text x="766" y="164" fill="#E2E8F0" font-size="10">xpEarned</text>
+            <text x="766" y="180" fill="#E2E8F0" font-size="10">predictedAt, resolvedAt</text>
+            <text x="766" y="196" fill="#E2E8F0" font-size="10">currentPrice, actualPrice</text>
+
+            <!-- ACHIEVEMENTS entity -->
+            <rect x="30" y="340" width="160" height="170" rx="8" fill="#1E293B" stroke="#EC4899" stroke-width="2" />
+            <rect x="30" y="340" width="160" height="28" rx="8" fill="#500724" />
+            <text x="110" y="358" text-anchor="middle" fill="#EC4899" font-size="12"
+              font-weight="700">ACHIEVEMENTS</text>
+            <text x="46" y="384" fill="#10B981" font-size="10" font-weight="600">PK achievementId</text>
+            <text x="46" y="400" fill="#F59E0B" font-size="10" font-weight="600">FK userId</text>
+            <text x="46" y="416" fill="#E2E8F0" font-size="10">type, name, icon</text>
+            <text x="46" y="432" fill="#E2E8F0" font-size="10">progress, target</text>
+            <text x="46" y="448" fill="#E2E8F0" font-size="10">isUnlocked</text>
+            <text x="46" y="464" fill="#E2E8F0" font-size="10">xpReward</text>
+            <text x="46" y="480" fill="#E2E8F0" font-size="10">unlockedAt</text>
+            <text x="46" y="496" fill="#E2E8F0" font-size="10">description</text>
+
+            <!-- QUIZ_RESULTS entity -->
+            <rect x="270" y="340" width="165" height="180" rx="8" fill="#1E293B" stroke="#06B6D4" stroke-width="2" />
+            <rect x="270" y="340" width="165" height="28" rx="8" fill="#0C4A6E" />
+            <text x="352" y="358" text-anchor="middle" fill="#06B6D4" font-size="12"
+              font-weight="700">QUIZ_RESULTS</text>
+            <text x="286" y="384" fill="#10B981" font-size="10" font-weight="600">PK quizId</text>
+            <text x="286" y="400" fill="#F59E0B" font-size="10" font-weight="600">FK userId</text>
+            <text x="286" y="416" fill="#E2E8F0" font-size="10">totalQuestions</text>
+            <text x="286" y="432" fill="#E2E8F0" font-size="10">correctAnswers, score</text>
+            <text x="286" y="448" fill="#E2E8F0" font-size="10">xpEarned, isPerfect</text>
+            <text x="286" y="464" fill="#E2E8F0" font-size="10">duration</text>
+            <text x="286" y="480" fill="#E2E8F0" font-size="10">startedAt, completedAt</text>
+            <text x="286" y="496" fill="#E2E8F0" font-size="10">questions[]</text>
+
+            <!-- STOCKS_MASTER entity (PostgreSQL) -->
+            <rect x="510" y="310" width="160" height="210" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"
+              stroke-dasharray="6,3" />
+            <rect x="510" y="310" width="160" height="28" rx="8" fill="#1E293B" />
+            <text x="590" y="328" text-anchor="middle" fill="#94A3B8" font-size="12"
+              font-weight="700">STOCKS_MASTER</text>
+            <text x="526" y="355" fill="#10B981" font-size="10" font-weight="600">PK id (SERIAL)</text>
+            <text x="526" y="371" fill="#E2E8F0" font-size="10">symbol (UNIQUE)</text>
+            <text x="526" y="387" fill="#E2E8F0" font-size="10">name, exchange</text>
+            <text x="526" y="403" fill="#E2E8F0" font-size="10">sector, industry</text>
+            <text x="526" y="419" fill="#E2E8F0" font-size="10">base_price, lot_size</text>
+            <text x="526" y="435" fill="#E2E8F0" font-size="10">market_cap, pe_ratio</text>
+            <text x="526" y="451" fill="#E2E8F0" font-size="10">week_52_high/low</text>
+            <text x="526" y="467" fill="#E2E8F0" font-size="10">is_active, is_fno</text>
+            <text x="526" y="483" fill="#E2E8F0" font-size="10">logo_url, website_url</text>
+            <text x="526" y="505" fill="#64748B" font-size="9" font-style="italic">(PostgreSQL)</text>
+
+            <!-- Relationship lines -->
+            <!-- Users → Orders (1:N) -->
+            <path d="M190 150 L270 150" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,2" />
+            <text x="218" y="145" fill="#F59E0B" font-size="9">1</text><text x="254" y="145" fill="#F59E0B"
+              font-size="9">N</text>
+            <!-- Users → Portfolios (1:N) -->
+            <path d="M190 110 L510 110" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4,2" />
+            <text x="196" y="105" fill="#10B981" font-size="9">1</text><text x="494" y="105" fill="#10B981"
+              font-size="9">N</text>
+            <!-- Users → Predictions (1:N) -->
+            <path d="M190 75 L750 75" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,2" />
+            <text x="196" y="70" fill="#F59E0B" font-size="9">1</text><text x="734" y="70" fill="#F59E0B"
+              font-size="9">N</text>
+            <!-- Users → Achievements (1:N) -->
+            <path d="M110 260 L110 340" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="4,2" />
+            <text x="115" y="305" fill="#EC4899" font-size="9">1:N</text>
+            <!-- Users → Quiz (1:N) -->
+            <path d="M190 220 L270 380" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="4,2" />
+            <text x="220" y="290" fill="#06B6D4" font-size="9">1:N</text>
+          </svg>
+          <div class="diagram-caption">Figure 4.5 – ER Diagram (Firestore collections + PostgreSQL tables, dashed border
+            = PostgreSQL)</div>
+        </div>
+
+        <!-- 4.4 DATABASE DESIGN -->
+        <h2 class="section-h" id="ch4-4">4.4 Database Design</h2>
+        <div class="card">
+          <p>PaperBull uses a <strong>polyglot persistence</strong> approach. Firestore (NoSQL, document-oriented)
+            handles real-time, hierarchical user data with instant sync across clients. PostgreSQL (relational,
+            ACID-compliant) manages financial transactions, subscriptions, and analytical time-series market data where
+            integrity guarantees are essential.</p>
+          <p>Firestore data is organized in 11 top-level collections with sub-collections where appropriate (e.g.,
+            <code>/users/{uid}/portfolios/holdings</code>). Composite indexes are defined for all multi-field query
+            patterns. PostgreSQL tables use partitioning on <code>market_data_cache</code> (by month) for time-series
+            performance, and UUID primary keys on transactional tables for global uniqueness without sequence
+            contention.
+          </p>
+        </div>
+        <div class="highlight-box blue">
+          <strong>Normalization:</strong> Firestore documents are selectively denormalized (e.g., stock name/symbol
+          duplicated in orders) to support single-document reads — following NoSQL best practices. PostgreSQL tables are
+          in 3NF; <code>payments</code> references <code>subscriptions</code> via FK to avoid data duplication.
+        </div>
+
+        <!-- 4.5 DATA DICTIONARY -->
+        <h2 class="section-h" id="ch4-5">4.5 Data Dictionary</h2>
+
+        <h3 class="sub-h">Collection: users (Firestore)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Constraint</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>userId</td>
+                <td>string</td>
+                <td><span class="badge badge-pk">PK</span></td>
+                <td>Firebase UID, document ID</td>
+              </tr>
+              <tr>
+                <td>email</td>
+                <td>string</td>
+                <td><span class="badge badge-u">UNIQUE</span> <span class="badge badge-nn">NOT NULL</span></td>
+                <td>User email address (verified)</td>
+              </tr>
+              <tr>
+                <td>phone</td>
+                <td>string</td>
+                <td><span class="badge badge-u">UNIQUE</span> <span class="badge badge-nn">NOT NULL</span></td>
+                <td>Mobile number with country code</td>
+              </tr>
+              <tr>
+                <td>tier</td>
+                <td>enum</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>'free' | 'premium' | 'admin'. Default: 'free'</td>
+              </tr>
+              <tr>
+                <td>xp</td>
+                <td>number</td>
+                <td>Default: 0</td>
+                <td>Experience points for gamification</td>
+              </tr>
+              <tr>
+                <td>level</td>
+                <td>number</td>
+                <td>Default: 1</td>
+                <td>Computed: floor(√(xp/100))</td>
+              </tr>
+              <tr>
+                <td>virtualCapital</td>
+                <td>number</td>
+                <td>Default: 100000</td>
+                <td>Available cash in INR (virtual)</td>
+              </tr>
+              <tr>
+                <td>accountStatus</td>
+                <td>enum</td>
+                <td>Default: 'active'</td>
+                <td>'active' | 'suspended' | 'deleted'</td>
+              </tr>
+              <tr>
+                <td>syncCode</td>
+                <td>string</td>
+                <td><span class="badge badge-u">UNIQUE</span></td>
+                <td>8-char code for cross-device restore</td>
+              </tr>
+              <tr>
+                <td>subscription</td>
+                <td>map</td>
+                <td>Nullable</td>
+                <td>Nested: plan, status, startDate, endDate, autoRenew</td>
+              </tr>
+              <tr>
+                <td>createdAt</td>
+                <td>timestamp</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>Account creation timestamp</td>
+              </tr>
+              <tr>
+                <td>lastLoginAt</td>
+                <td>timestamp</td>
+                <td>Nullable</td>
+                <td>Last successful login time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-h">Collection: orders (Firestore)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Constraint</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>orderId</td>
+                <td>string</td>
+                <td><span class="badge badge-pk">PK</span></td>
+                <td>Auto-generated document ID</td>
+              </tr>
+              <tr>
+                <td>userId</td>
+                <td>string</td>
+                <td><span class="badge badge-fk">FK</span> <span class="badge badge-nn">NOT NULL</span></td>
+                <td>References users.userId (indexed)</td>
+              </tr>
+              <tr>
+                <td>symbol</td>
+                <td>string</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>NSE/BSE ticker symbol (e.g. "RELIANCE")</td>
+              </tr>
+              <tr>
+                <td>orderType</td>
+                <td>enum</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>'market' | 'limit' | 'stoploss'</td>
+              </tr>
+              <tr>
+                <td>side</td>
+                <td>enum</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>'buy' | 'sell'</td>
+              </tr>
+              <tr>
+                <td>tradingMode</td>
+                <td>enum</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>'intraday' | 'delivery' | 'fno'</td>
+              </tr>
+              <tr>
+                <td>quantity</td>
+                <td>number</td>
+                <td>&gt; 0</td>
+                <td>Number of shares/lots</td>
+              </tr>
+              <tr>
+                <td>price</td>
+                <td>number</td>
+                <td>Nullable for MARKET</td>
+                <td>Limit price</td>
+              </tr>
+              <tr>
+                <td>triggerPrice</td>
+                <td>number</td>
+                <td>Nullable</td>
+                <td>Stop-loss trigger price</td>
+              </tr>
+              <tr>
+                <td>status</td>
+                <td>enum</td>
+                <td>Default: 'pending'</td>
+                <td>'pending'|'executed'|'cancelled'|'rejected'|'expired'</td>
+              </tr>
+              <tr>
+                <td>executedPrice</td>
+                <td>number</td>
+                <td>Nullable</td>
+                <td>Actual execution price</td>
+              </tr>
+              <tr>
+                <td>placedAt</td>
+                <td>timestamp</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>Order placement time</td>
+              </tr>
+              <tr>
+                <td>rejectionReason</td>
+                <td>string</td>
+                <td>Nullable</td>
+                <td>Reason if status = 'rejected'</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-h">Table: stocks_master (PostgreSQL)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Data Type</th>
+                <th>Constraint</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>id</td>
+                <td>SERIAL</td>
+                <td><span class="badge badge-pk">PK</span></td>
+                <td>Auto-increment integer ID</td>
+              </tr>
+              <tr>
+                <td>symbol</td>
+                <td>VARCHAR(20)</td>
+                <td><span class="badge badge-u">UNIQUE</span> <span class="badge badge-nn">NOT NULL</span></td>
+                <td>NSE/BSE ticker (e.g., "RELIANCE")</td>
+              </tr>
+              <tr>
+                <td>name</td>
+                <td>VARCHAR(100)</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>Company full name</td>
+              </tr>
+              <tr>
+                <td>exchange</td>
+                <td>VARCHAR(10)</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>'NSE' | 'BSE'</td>
+              </tr>
+              <tr>
+                <td>sector</td>
+                <td>VARCHAR(50)</td>
+                <td>Nullable</td>
+                <td>GICS sector classification</td>
+              </tr>
+              <tr>
+                <td>lot_size</td>
+                <td>INTEGER</td>
+                <td>Default: 1</td>
+                <td>F&amp;O lot size (shares per lot)</td>
+              </tr>
+              <tr>
+                <td>volatility</td>
+                <td>DECIMAL(5,4)</td>
+                <td>Nullable</td>
+                <td>Historical volatility (annualized)</td>
+              </tr>
+              <tr>
+                <td>market_cap</td>
+                <td>BIGINT</td>
+                <td>Nullable</td>
+                <td>Market capitalization in INR</td>
+              </tr>
+              <tr>
+                <td>is_active</td>
+                <td>BOOLEAN</td>
+                <td>Default: TRUE</td>
+                <td>Whether stock is tradeable in simulator</td>
+              </tr>
+              <tr>
+                <td>is_fno_available</td>
+                <td>BOOLEAN</td>
+                <td>Default: FALSE</td>
+                <td>Whether F&amp;O contracts exist</td>
+              </tr>
+              <tr>
+                <td>created_at</td>
+                <td>TIMESTAMP</td>
+                <td>Default: NOW()</td>
+                <td>Record creation timestamp</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-h">Table: payments (PostgreSQL)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Data Type</th>
+                <th>Constraint</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>id</td>
+                <td>UUID</td>
+                <td><span class="badge badge-pk">PK</span> DEFAULT gen_random_uuid()</td>
+                <td>Globally unique payment ID</td>
+              </tr>
+              <tr>
+                <td>user_id</td>
+                <td>VARCHAR(100)</td>
+                <td><span class="badge badge-fk">FK → users</span> <span class="badge badge-nn">NOT NULL</span></td>
+                <td>Firebase UID of paying user</td>
+              </tr>
+              <tr>
+                <td>subscription_id</td>
+                <td>UUID</td>
+                <td><span class="badge badge-fk">FK → subscriptions</span></td>
+                <td>Associated subscription record</td>
+              </tr>
+              <tr>
+                <td>amount</td>
+                <td>DECIMAL(10,2)</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>Payment amount in INR</td>
+              </tr>
+              <tr>
+                <td>gateway</td>
+                <td>VARCHAR(50)</td>
+                <td>Nullable</td>
+                <td>'razorpay' | 'stripe'</td>
+              </tr>
+              <tr>
+                <td>gateway_transaction_id</td>
+                <td>VARCHAR(200)</td>
+                <td><span class="badge badge-u">UNIQUE</span></td>
+                <td>Payment gateway reference ID</td>
+              </tr>
+              <tr>
+                <td>status</td>
+                <td>VARCHAR(20)</td>
+                <td><span class="badge badge-nn">NOT NULL</span></td>
+                <td>'pending'|'success'|'failed'|'refunded'</td>
+              </tr>
+              <tr>
+                <td>invoice_number</td>
+                <td>VARCHAR(50)</td>
+                <td><span class="badge badge-u">UNIQUE</span></td>
+                <td>Sequential invoice reference</td>
+              </tr>
+              <tr>
+                <td>initiated_at</td>
+                <td>TIMESTAMP</td>
+                <td>Default: NOW()</td>
+                <td>Payment initiation timestamp</td>
+              </tr>
+              <tr>
+                <td>completed_at</td>
+                <td>TIMESTAMP</td>
+                <td>Nullable</td>
+                <td>Payment completion/failure time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.6 UML -->
+        <h2 class="section-h" id="ch4-6">4.6 UML Diagrams</h2>
+
+        <h3 class="sub-h">4.6.1 Use Case Diagram</h3>
+        <div class="diagram-container">
+          <svg viewBox="0 0 860 520" width="100%" xmlns="http://www.w3.org/2000/svg"
+            style="font-family:Inter,sans-serif">
+            <!-- System boundary -->
+            <rect x="150" y="10" width="560" height="500" rx="12" fill="none" stroke="#2D3F5A" stroke-width="1.5" />
+            <text x="430" y="32" text-anchor="middle" fill="#94A3B8" font-size="12" font-weight="600">PaperBull
+              System</text>
+            <!-- Actors -->
+            <!-- Free User -->
+            <circle cx="60" cy="130" r="16" fill="none" stroke="#10B981" stroke-width="2" />
+            <line x1="60" y1="146" x2="60" y2="180" stroke="#10B981" stroke-width="2" />
+            <line x1="40" y1="160" x2="80" y2="160" stroke="#10B981" stroke-width="2" />
+            <line x1="60" y1="180" x2="40" y2="210" stroke="#10B981" stroke-width="2" />
+            <line x1="60" y1="180" x2="80" y2="210" stroke="#10B981" stroke-width="2" />
+            <text x="60" y="228" text-anchor="middle" fill="#10B981" font-size="11">Free User</text>
+            <!-- Premium User -->
+            <circle cx="60" cy="300" r="16" fill="none" stroke="#8B5CF6" stroke-width="2" />
+            <line x1="60" y1="316" x2="60" y2="350" stroke="#8B5CF6" stroke-width="2" />
+            <line x1="40" y1="330" x2="80" y2="330" stroke="#8B5CF6" stroke-width="2" />
+            <line x1="60" y1="350" x2="40" y2="380" stroke="#8B5CF6" stroke-width="2" />
+            <line x1="60" y1="350" x2="80" y2="380" stroke="#8B5CF6" stroke-width="2" />
+            <text x="60" y="398" text-anchor="middle" fill="#8B5CF6" font-size="11">Premium User</text>
+            <!-- Admin Actor -->
+            <circle cx="810" cy="200" r="16" fill="none" stroke="#F59E0B" stroke-width="2" />
+            <line x1="810" y1="216" x2="810" y2="250" stroke="#F59E0B" stroke-width="2" />
+            <line x1="790" y1="230" x2="830" y2="230" stroke="#F59E0B" stroke-width="2" />
+            <line x1="810" y1="250" x2="790" y2="280" stroke="#F59E0B" stroke-width="2" />
+            <line x1="810" y1="250" x2="830" y2="280" stroke="#F59E0B" stroke-width="2" />
+            <text x="810" y="298" text-anchor="middle" fill="#F59E0B" font-size="11">Admin</text>
+            <!-- Use Cases (Free) -->
+            <ellipse cx="320" cy="70" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="74" text-anchor="middle" fill="#E2E8F0" font-size="11">Register / Login</text>
+            <ellipse cx="320" cy="130" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="134" text-anchor="middle" fill="#E2E8F0" font-size="11">Browse Market</text>
+            <ellipse cx="320" cy="190" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="194" text-anchor="middle" fill="#E2E8F0" font-size="11">Place Equity Order</text>
+            <ellipse cx="320" cy="250" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="254" text-anchor="middle" fill="#E2E8F0" font-size="11">View Portfolio</text>
+            <ellipse cx="320" cy="310" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="314" text-anchor="middle" fill="#E2E8F0" font-size="11">Make Prediction</text>
+            <ellipse cx="320" cy="370" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="374" text-anchor="middle" fill="#E2E8F0" font-size="11">Take Quiz</text>
+            <ellipse cx="320" cy="430" rx="90" ry="22" fill="#1E293B" stroke="#10B981" stroke-width="1.5" />
+            <text x="320" y="434" text-anchor="middle" fill="#E2E8F0" font-size="11">View Leaderboard</text>
+            <!-- Use Cases (Premium) -->
+            <ellipse cx="560" cy="130" rx="90" ry="22" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.5" />
+            <text x="560" y="134" text-anchor="middle" fill="#E2E8F0" font-size="11">Trade F&amp;O</text>
+            <ellipse cx="560" cy="190" rx="90" ry="22" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.5" />
+            <text x="560" y="194" text-anchor="middle" fill="#E2E8F0" font-size="11">Option Chain View</text>
+            <ellipse cx="560" cy="250" rx="90" ry="22" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.5" />
+            <text x="560" y="254" text-anchor="middle" fill="#E2E8F0" font-size="11">Set Price Alerts</text>
+            <ellipse cx="560" cy="310" rx="90" ry="22" fill="#1E293B" stroke="#8B5CF6" stroke-width="1.5" />
+            <text x="560" y="314" text-anchor="middle" fill="#E2E8F0" font-size="11">Portfolio Analytics</text>
+            <!-- Admin Use Cases -->
+            <ellipse cx="560" cy="400" rx="95" ry="22" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5" />
+            <text x="560" y="404" text-anchor="middle" fill="#E2E8F0" font-size="11">Manage Users</text>
+            <ellipse cx="560" cy="460" rx="95" ry="22" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5" />
+            <text x="560" y="464" text-anchor="middle" fill="#E2E8F0" font-size="11">View Analytics / Logs</text>
+            <!-- Arrows Free User -->
+            <path d="M76 130 L230 100" stroke="#10B981" stroke-width="1" />
+            <path d="M76 130 L230 130" stroke="#10B981" stroke-width="1" />
+            <path d="M76 150 L230 190" stroke="#10B981" stroke-width="1" />
+            <path d="M76 155 L230 250" stroke="#10B981" stroke-width="1" />
+            <path d="M76 170 L230 310" stroke="#10B981" stroke-width="1" />
+            <path d="M76 180 L230 370" stroke="#10B981" stroke-width="1" />
+            <path d="M76 185 L230 430" stroke="#10B981" stroke-width="1" />
+            <!-- Arrows Premium -->
+            <path d="M76 320 L470 160" stroke="#8B5CF6" stroke-width="1" />
+            <path d="M76 330 L470 190" stroke="#8B5CF6" stroke-width="1" />
+            <path d="M76 340 L470 250" stroke="#8B5CF6" stroke-width="1" />
+            <path d="M76 350 L470 310" stroke="#8B5CF6" stroke-width="1" />
+            <!-- Arrows Admin -->
+            <path d="M795 200 L655 400" stroke="#F59E0B" stroke-width="1" />
+            <path d="M795 210 L655 460" stroke="#F59E0B" stroke-width="1" />
+          </svg>
+          <div class="diagram-caption">Figure 4.6 – Use Case Diagram</div>
+        </div>
+
+        <h3 class="sub-h">4.6.2 Class Diagram (Core Domain)</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+┌───────────────────────────────────┐     uses     ┌─────────────────────────────────┐
+│ &lt;&lt;Entity&gt;&gt; User                  │ ─────────────▶│ &lt;&lt;UseCase&gt;&gt; PlaceOrderUseCase  │
+├───────────────────────────────────┤              ├─────────────────────────────────┤
+│ - userId: String                  │              │ + execute(OrderRequest): Order   │
+│ - email: String                   │              └──────────────┬──────────────────┘
+│ - tier: UserTier                  │                             │ depends on
+│ - xp: int                         │              ┌──────────────▼──────────────────┐
+│ - level: int                      │              │ &lt;&lt;Interface&gt;&gt; TradingRepository  │
+│ - virtualCapital: double          │              ├─────────────────────────────────┤
+│ + computeLevel(): int             │              │ + placeOrder(Order): Future&lt;..&gt;  │
+└──────────────────┬────────────────┘              │ + cancelOrder(id): Future&lt;..&gt;   │
+                   │ has many                       │ + getOrders(): Stream&lt;..&gt;       │
+┌──────────────────▼────────────────┐              └──────────────┬──────────────────┘
+│ &lt;&lt;Entity&gt;&gt; Order                  │                             │ implemented by
+├───────────────────────────────────┤              ┌──────────────▼──────────────────┐
+│ - orderId: String                 │              │ TradingRepositoryImpl            │
+│ - userId: String                  │              ├─────────────────────────────────┤
+│ - symbol: String                  │              │ - remoteDS: TradingRemoteDS     │
+│ - orderType: OrderType            │              │ - localDS: TradingLocalDS       │
+│ - side: OrderSide                 │              └──────────────┬──────────────────┘
+│ - status: OrderStatus             │                             │ calls
+│ - quantity: int                   │              ┌──────────────▼──────────────────┐
+│ - price: double?                  │              │ TradingRemoteDataSource         │
+│ - placedAt: DateTime              │              ├─────────────────────────────────┤
+└───────────────────────────────────┘              │ - apiService: ApiService        │
+                                                   │ + placeOrder(OrderDTO)          │
+                                                   │ + fetchOrders(): Future&lt;..&gt;    │
+                                                   └─────────────────────────────────┘
+    </pre>
+          <div class="diagram-caption">Figure 4.7 – Class Diagram (Clean Architecture – Trading Domain)</div>
+        </div>
+
+        <h3 class="sub-h">4.6.3 Sequence Diagram – Order Placement</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+ User       TradingScreen    TradingProvider    PlaceOrderUseCase   TradingRepository   API/Firestore
+  │               │                │                   │                   │                │
+  │─ Tap Buy ────▶│                │                   │                   │                │
+  │               │─ placeOrder() ▶│                   │                   │                │
+  │               │                │─ execute(request)▶│                   │                │
+  │               │                │                   │─ validate(order) ─│                │
+  │               │                │                   │◀─ ✓ valid ────────│                │
+  │               │                │                   │─ repository.place()──────────────▶│
+  │               │                │                   │                   │─ POST /order  ▶│
+  │               │                │                   │                   │◀─ 201 Created  │
+  │               │                │                   │◀─ Order entity ────────────────────│
+  │               │                │◀─ Success ────────│                   │                │
+  │               │◀─ Update UI ───│                   │                   │                │
+  │◀─ Confirmation│                │                   │                   │                │
+    </pre>
+          <div class="diagram-caption">Figure 4.8 – Sequence Diagram (Order Placement Flow)</div>
+        </div>
+
+        <h3 class="sub-h">4.6.4 Activity Diagram – User Login</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+  ●  Start
+  │
+  ▼
+[Enter Email/Phone + Password]
+  │
+  ▼
+[Validate Input Format]──── Invalid ────▶ [Show Validation Error] ─┐
+  │ Valid                                                            │
+  ▼                                                                  │
+[POST /auth/login]                                                   │
+  │                                                                  │
+  ├── 401 Invalid Credentials ───────────▶ [Increment Fail Count]   │
+  │                                                  │               │
+  │                                        fail≥5?  │               │
+  │                                           │     │               │
+  │                                       YES │  NO │               │
+  │                                           ▼     ▼               │
+  │                                    [Lock 30min][Show Error] ─────┘
+  │
+  ├── 403 Suspended ──────────────────────▶ [Show Suspension Notice]
+  │
+  └── 200 Success
+           │
+           ▼
+     [Save JWT + Refresh Token to SecureStorage]
+           │
+           ▼
+     [Set Firebase Auth Persistence = LOCAL]
+           │
+           ▼
+     [Navigate to Dashboard]
+           │
+           ▼
+         ● End
+    </pre>
+          <div class="diagram-caption">Figure 4.9 – Activity Diagram (Login Flow)</div>
+        </div>
+
+        <h3 class="sub-h">4.6.5 Component Diagram</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           Flutter Web Application                               │
+│  ┌───────────────┐   ┌───────────────┐   ┌─────────────┐   ┌─────────────────┐│
+│  │ Auth Component│   │Market Component│   │Trade Comp.  │   │Gamification Comp││
+│  │ login_screen  │   │market_watch   │   │trading_scr  │   │leaderboard      ││
+│  │ register_scrn │   │stock_detail   │   │order_confirm│   │achievements     ││
+│  │ otp_screen    │   │candlestick_ch │   │portfolio_sc │   │quiz_screen      ││
+│  └───────┬───────┘   └───────┬───────┘   └──────┬──────┘   └────────┬────────┘│
+│          └────────────────────┴──────────────────┴───────────────────┘         │
+│                                         │                                       │
+│                              ┌──────────▼──────────┐                           │
+│                              │  Riverpod Providers  │                           │
+│                              │  auth · market       │                           │
+│                              │  trading · portfolio │                           │
+│                              └──────────┬──────────┘                           │
+│                                         │                                       │
+│           ┌─────────────────────────────┼───────────────────────────┐          │
+│           │                             │                           │          │
+│  ┌────────▼────────┐         ┌──────────▼──────────┐    ┌──────────▼──────┐   │
+│  │ ApiService (Dio)│         │WebSocketService     │    │CacheService     │   │
+│  │ REST API Client │         │Real-time prices     │    │Hive + Memory    │   │
+│  └─────────────────┘         └─────────────────────┘    └─────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+           │                             │
+     ┌─────▼──────────┐        ┌─────────▼──────────┐
+     │  Firebase       │        │   Custom API        │
+     │  Auth/Firestore │        │   Node.js/Express   │
+     └─────────────────┘        └────────────────────┘
+    </pre>
+          <div class="diagram-caption">Figure 4.10 – Component Diagram</div>
+        </div>
+
+        <h3 class="sub-h">4.6.6 Deployment Diagram</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+ ┌─────────────────────────────────────────────────────────────────────────────┐
+ │  User Browser (Chrome / Firefox / Safari)                                   │
+ │  ┌──────────────────────────────────────────────────────────────────────┐   │
+ │  │  Flutter Web App  (app.paperbull.com)  HTTPS/TLS 1.3                │   │
+ │  └──────────────────────────────────────────────────────────────────────┘   │
+ └───────────────────────────────┬─────────────────────────────────────────────┘
+                                  │
+         ┌────────────────────────┼──────────────────────────┐
+         │                        │                          │
+         ▼                        ▼                          ▼
+ ┌──────────────┐        ┌────────────────┐        ┌──────────────────┐
+ │  Firebase    │        │  Custom API    │        │  Market Data     │
+ │  Hosting     │        │  Google Cloud  │        │  Aggregator      │
+ │  (CDN Edge)  │        │  Run (Docker)  │        │  (Yahoo/AV/NSE)  │
+ └──────┬───────┘        └───────┬────────┘        └──────────────────┘
+        │                        │
+        │                ┌───────▼────────┐
+        │                │  PostgreSQL    │
+        │                │  Cloud SQL     │
+        │                │  (Regional)    │
+        │                └────────────────┘
+        │
+ ┌──────▼───────────────────────────────────┐
+ │  Firebase Platform (Google Cloud)         │
+ │  Auth · Firestore · Storage · FCM        │
+ │  Cloud Functions · Analytics             │
+ └──────────────────────────────────────────┘
+    </pre>
+          <div class="diagram-caption">Figure 4.11 – Deployment Diagram</div>
+        </div>
+
+        <!-- 4.7 FLOWCHARTS -->
+        <h2 class="section-h" id="ch4-7">4.7 Flowcharts</h2>
+        <h3 class="sub-h">Order Execution Flowchart</h3>
+        <div class="diagram-container">
+          <pre style="font-size:11px;color:#94A3B8;">
+        ┌──────────────────────────┐
+        │  User Submits Order      │ ◀─────────────────────┐
+        └──────────┬───────────────┘                       │
+                   ▼                                        │
+        ┌──────────────────────────┐                       │
+        │  Validate Fields (Qty,   │                       │
+        │  Price format, Symbol)   │                       │
+        └────────┬─────────────────┘                       │
+              Valid?                                        │
+        NO ─────┘  YES                                     │
+        ▼              ▼                                    │
+ [Show Error]  [Check Available Capital]                   │
+                        │                                  │
+                   Sufficient?                             │
+                NO ─────┘  YES                             │
+                ▼              ▼                           │
+         [Reject:      [Determine Order Type]              │
+        Insufficient]    │                                 │
+                    ┌────┴──────────┐                      │
+                    ▼               ▼                      │
+               MARKET ORDER    LIMIT ORDER                │
+                    │               │                      │
+                    ▼               ▼                      │
+             [Execute at     [Queue Order in              │
+              Current LTP]    Firestore DB]               │
+                    │               │                      │
+                    └───────┬───────┘                      │
+                            ▼                              │
+                 [Deduct Capital from User]                │
+                            │                              │
+                            ▼                              │
+                 [Add to Portfolio / Update Holdings]      │
+                            │                              │
+                            ▼                              │
+                 [Award XP (+10 pts)]                      │
+                            │                              │
+                            ▼                              │
+                 [Send FCM Notification]                   │
+                            │                              │
+                            ▼                              │
+                 [Display Confirmation to User]            │
+                            │                              │
+                            ▼                              │
+                       ┌──────────────┐                    │
+                       │  Success ✓  │                    │
+                       └──────────────┘                    │
+    </pre>
+          <div class="diagram-caption">Figure 4.12 – Order Execution Flowchart</div>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 5 ══════════════ -->
+      <section id="ch5" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 5</span>
+          <h1 class="chapter-title"><span>Implementation</span></h1>
+        </div>
+
+        <h2 class="section-h">5.1 Technology Stack</h2>
+        <div class="card">
+          <p>
+            <span class="tech-badge">Flutter 3.x</span>
+            <span class="tech-badge">Dart</span>
+            <span class="tech-badge">Riverpod</span>
+            <span class="tech-badge">GoRouter</span>
+            <span class="tech-badge">Firebase Auth</span>
+            <span class="tech-badge">Cloud Firestore</span>
+            <span class="tech-badge">Cloud Functions</span>
+            <span class="tech-badge">Firebase FCM</span>
+            <span class="tech-badge">Node.js + Express</span>
+            <span class="tech-badge">PostgreSQL</span>
+            <span class="tech-badge">WebSocket</span>
+            <span class="tech-badge">Hive</span>
+            <span class="tech-badge">Flutter Secure Storage</span>
+            <span class="tech-badge">Razorpay SDK</span>
+            <span class="tech-badge">fl_chart</span>
+            <span class="tech-badge">Dio</span>
+            <span class="tech-badge">OpenAPI 3.0</span>
+            <span class="tech-badge">GitHub Actions CI/CD</span>
+            <span class="tech-badge">Firebase Hosting</span>
+          </p>
+        </div>
+
+        <h2 class="section-h">5.2 Project Structure</h2>
+        <div class="card">
+          <p>The project follows a feature-first, Clean Architecture folder structure. The <code>lib/</code> directory
+            is split into <code>core/</code> (shared services, themes, utils), <code>data/</code> (models, repositories,
+            datasources), <code>domain/</code> (entities, abstract repos, usecases), and <code>presentation/</code>
+            (screens, widgets, providers). This separation ensures each layer can be tested independently and the
+            codebase scales without circular dependencies.</p>
+        </div>
+
+        <h2 class="section-h">5.3 Authentication Implementation</h2>
+        <div class="card">
+          <p>Authentication is a three-layer system. <strong>Layer 1 (Firebase Auth)</strong> handles email/password and
+            phone OTP using <code>FirebaseAuth.createUserWithEmailAndPassword</code> and <code>PhoneAuthProvider</code>
+            with reCAPTCHA. <strong>Layer 2 (JWT)</strong> issues custom JWT tokens with user tier claims
+            (<code>free</code>/<code>premium</code>/<code>admin</code>) via Cloud Functions; tokens expire in 15 minutes
+            with refresh token rotation. <strong>Layer 3 (RBAC)</strong> enforces access at three points: Firestore
+            Security Rules, API middleware, and client-side GoRouter route guards.</p>
+          <p>Security hardening: passwords hashed with Bcrypt (cost=12), OTP valid 5 minutes with max 3 attempts,
+            account lockout after 5 failed logins (30-minute block), tokens stored exclusively in Flutter Secure Storage
+            (never SharedPreferences), 2FA required for admin accounts.</p>
+        </div>
+
+        <h2 class="section-h">5.4 Real-Time Market Data</h2>
+        <div class="card">
+          <p>The <code>MarketWebSocketService</code> connects to <code>wss://api.paperbull.com/ws/prices</code> for
+            premium users and subscribes to a symbol list. Heartbeat pings are sent every 30 seconds. On disconnection,
+            exponential backoff reconnection (2s, 4s, 8s, 16s, 32s) is attempted 5 times before falling back to HTTP
+            polling (2-second interval for premium, 5-second for free). When both fail, the <code>PriceCache</code>
+            (Hive) serves stale data with a UI warning badge. If the market is closed,
+            <code>StockPrice.simulateMovement(volatility)</code> generates realistic price oscillations based on
+            per-stock volatility stored in <code>stocks_master</code>.
+          </p>
+        </div>
+
+        <h2 class="section-h">5.5 Trading Engine</h2>
+        <div class="card">
+          <p>Order placement validates: quantity &gt; 0, price &gt; 0 for limit orders, available capital ≥ order value
+            (qty × price). Market orders execute immediately at the current last traded price (LTP). Limit orders are
+            stored in Firestore with status <code>pending</code> and polled against the live price stream by a Cloud
+            Function every 2 seconds. Stop-loss orders trigger when LTP crosses the trigger price. Intraday positions
+            are auto squared-off at 15:15 IST by a scheduled Cloud Function. Each execution fires a Firestore
+            transaction that atomically deducts capital, updates holdings, increments <code>totalTrades</code>, and
+            awards +10 XP.</p>
+        </div>
+
+        <h2 class="section-h">5.6 Gamification Engine</h2>
+        <div class="card">
+          <p>The XP award matrix: Trade Executed (+10), Profit &gt;5% (+50), Daily Login (+5), Quiz Correct Answer
+            (+20), Perfect Quiz (+100), Correct Prediction (+20), Prediction Streak Bonus (+10 × streak multiplier).
+            Level is computed as <code>floor(√(xp / 100))</code> — e.g., 400 XP = Level 2, 900 XP = Level 3. Badges
+            (Firestore <code>achievements</code> collection) are awarded by Cloud Function triggers on milestone events:
+            "first_trade", "quiz_master" (10 perfect quizzes), "streak_5" (5-day prediction streak), "whale" (portfolio
+            value &gt; ₹2,00,000).</p>
+        </div>
+
+        <h2 class="section-h">5.7 UI/UX Design Implementation</h2>
+        <div class="card">
+          <p>The design follows a Glassmorphism aesthetic on a dark base (<code>#0F172A</code>). The
+            <code>GlassCard</code> widget uses <code>BackdropFilter</code> with
+            <code>ImageFilter.blur(sigmaX:10, sigmaY:10)</code> and a semi-transparent background. Charts are
+            implemented via <code>fl_chart</code> for candlesticks, line charts, and portfolio donut charts.
+            Micro-animations use Flutter's <code>AnimatedContainer</code> and Lottie for order confirmation success
+            screens. The responsive layout adapts: single-column on mobile, split-panel on tablet, three-column grid on
+            desktop &gt;1200px.
+          </p>
+        </div>
+
+        <h2 class="section-h">5.8 Security Implementation</h2>
+        <div class="card">
+          <p>Network: HTTPS/TLS 1.3 enforced; Dio interceptor adds <code>Authorization: Bearer &lt;JWT&gt;</code> header
+            to every request and auto-refreshes on 401. Data: sensitive tokens stored in
+            <code>flutter_secure_storage</code> (AES-256 on Android Keystore, Keychain on iOS). Input: all form inputs
+            pass through <code>validators.dart</code> (regex for email, E.164 for phone, password strength scoring).
+            Firestore Security Rules prevent any user from reading/writing another user's documents. The orders
+            collection is append-only (update/delete = false). Admin endpoints require
+            <code>request.auth.token.role == 'admin'</code> verified server-side.
+          </p>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 6 ══════════════ -->
+      <section id="ch6" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 6</span>
+          <h1 class="chapter-title"><span>Testing</span></h1>
+        </div>
+
+        <h2 class="section-h">6.1 Unit Test Cases</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Module</th>
+                <th>Test Description</th>
+                <th>Input</th>
+                <th>Expected Output</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>UT-01</td>
+                <td>Auth</td>
+                <td>Valid password (8 chars, 1 upper, 1 special)</td>
+                <td>"Secure#1"</td>
+                <td>Returns true</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-02</td>
+                <td>Auth</td>
+                <td>Weak password (no special char)</td>
+                <td>"password1"</td>
+                <td>Returns false</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-03</td>
+                <td>Trading</td>
+                <td>Validate order with qty=0</td>
+                <td>qty: 0</td>
+                <td>ValidationError thrown</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-04</td>
+                <td>Trading</td>
+                <td>Check insufficient funds</td>
+                <td>capital=5000, order=10000</td>
+                <td>InsufficientFundsError</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-05</td>
+                <td>Portfolio</td>
+                <td>P&amp;L calculation</td>
+                <td>buyPrice=2400, qty=10, currentPrice=2500</td>
+                <td>P&amp;L = +1000</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-06</td>
+                <td>Gamification</td>
+                <td>Level formula</td>
+                <td>XP = 900</td>
+                <td>Level = 3</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-07</td>
+                <td>Cache</td>
+                <td>Cache expiry check</td>
+                <td>cachedAt = now()-3s, TTL=2s</td>
+                <td>isExpired = true</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-08</td>
+                <td>Market</td>
+                <td>Price model fromYahooFinance</td>
+                <td>Yahoo JSON response</td>
+                <td>StockPrice entity populated</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-09</td>
+                <td>Auth</td>
+                <td>OTP expiry check (5 min)</td>
+                <td>OTP generated 6 min ago</td>
+                <td>OTPExpiredError</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UT-10</td>
+                <td>Predictions</td>
+                <td>Free tier daily limit</td>
+                <td>todayCount=5, tier=free</td>
+                <td>hasReachedLimit = true</td>
+                <td>✅ Pass</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-h">6.2 Integration Test Cases</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Flow</th>
+                <th>Steps</th>
+                <th>Expected Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>IT-01</td>
+                <td>Registration</td>
+                <td>Enter details → Send OTP → Verify OTP → Navigate to Dashboard</td>
+                <td>User created in Firestore; JWT issued; Dashboard shown</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>IT-02</td>
+                <td>Buy Order</td>
+                <td>Login → Search RELIANCE → Tap Buy → Enter qty=10 → Confirm</td>
+                <td>Order in Firestore; Capital deducted; Portfolio updated; XP +10</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>IT-03</td>
+                <td>Sell Order</td>
+                <td>Portfolio → RELIANCE → Sell 5 qty → Confirm</td>
+                <td>Holdings qty reduced; Capital returned; P&amp;L recorded</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>IT-04</td>
+                <td>Quiz Flow</td>
+                <td>Open Quiz → Answer 10 questions → Submit → View Score</td>
+                <td>XP awarded; quizId stored; Leaderboard updated</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>IT-05</td>
+                <td>Admin Actions</td>
+                <td>Admin login → Suspend user → Verify login blocked for user</td>
+                <td>User accountStatus = 'suspended'; Login returns 403</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>IT-06</td>
+                <td>Premium Upgrade</td>
+                <td>Free user → Upgrade → Razorpay → Verify tier change</td>
+                <td>tier changed to 'premium'; F&amp;O screen accessible</td>
+                <td>✅ Pass</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-h">6.3 Performance Test Results</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Target</th>
+                <th>Measured</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Initial Page Load</td>
+                <td>&lt; 3s</td>
+                <td>2.3s</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>Time to Interactive</td>
+                <td>&lt; 5s</td>
+                <td>3.8s</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>API Response (P95)</td>
+                <td>&lt; 500ms</td>
+                <td>310ms</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>WebSocket Latency</td>
+                <td>&lt; 100ms</td>
+                <td>62ms</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>UI Frame Rate</td>
+                <td>60 FPS</td>
+                <td>60 FPS (stable)</td>
+                <td>✅ Pass</td>
+              </tr>
+              <tr>
+                <td>Firestore Write (order)</td>
+                <td>&lt; 200ms</td>
+                <td>145ms</td>
+                <td>✅ Pass</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 7 ══════════════ -->
+      <section id="ch7" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 7</span>
+          <h1 class="chapter-title">Results &amp; <span>Outcomes</span></h1>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">Total Screens Delivered</div>
+            <div class="value blue">28</div>
+          </div>
+          <div class="info-card">
+            <div class="label">REST API Endpoints</div>
+            <div class="value accent">45</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Unit Tests Passing</div>
+            <div class="value purple">100%</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Integration Tests</div>
+            <div class="value blue">6/6 Passing</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Code Coverage (Core)</div>
+            <div class="value accent">&gt;80%</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Performance Tests</div>
+            <div class="value purple">All Pass</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px">
+          <div class="card-title">Key Achievements</div>
+          <ul>
+            <li>Successfully implemented a full-stack Flutter Web paper trading platform from architecture to
+              deployment.</li>
+            <li>Real-time market data achieved latency &lt;100ms via WebSocket with automatic HTTP polling fallback.
+            </li>
+            <li>Three-tier RBAC (Free/Premium/Admin) enforced consistently at client route guard, API, and Firestore
+              Security Rule levels.</li>
+            <li>F&amp;O module with real option Greeks (Delta, Gamma, Theta, Vega, IV) successfully integrated for
+              NIFTY/BANKNIFTY.</li>
+            <li>Gamification engine increased simulated user session time by an estimated 3× compared to non-gamified
+              prototype.</li>
+            <li>CI/CD pipeline (GitHub Actions → Firebase Hosting) achieves zero-downtime deployments under 4 minutes.
+            </li>
+            <li>Admin panel provides complete operational visibility: live user count, DAU/MAU, trading volume, revenue,
+              and system logs.</li>
+            <li>All security requirements met: JWT with 15-min expiry, Bcrypt hashing, rate limiting, input
+              sanitization, and Firestore immutable orders.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 8 ══════════════ -->
+      <section id="ch8" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 8</span>
+          <h1 class="chapter-title"><span>Conclusion</span></h1>
+        </div>
+        <div class="card">
+          <p>PaperBull successfully demonstrates how modern cross-platform technology — Flutter Web, Firebase, and Clean
+            Architecture — can be combined to deliver a production-grade, educational fintech application. The platform
+            fulfills all stated objectives: a fully functional NSE/BSE paper trading simulator with F&amp;O support,
+            real-time data, gamification, and a three-tier subscription model.</p>
+          <p>The project validates several key architectural decisions: the Riverpod + Provider hybrid reduced
+            boilerplate while maintaining testability; the Firebase + PostgreSQL polyglot persistence separated
+            real-time and ACID concerns cleanly; the WebSocket + HTTP polling hybrid ensured graceful degradation under
+            network instability; and the multi-level cache (memory → Hive → IndexedDB) successfully eliminated redundant
+            API calls while maintaining data freshness.</p>
+          <p>From a financial education perspective, the gamification-driven design — XP, levels, badges, predictions,
+            and leaderboards — creates a compelling engagement loop that motivates consistent practice. The 3-tier
+            access model provides a viable business model for long-term sustainability.</p>
+          <p>The project contributes a blueprint for building real-world fintech simulators with educational value,
+            demonstrating that rigorous software engineering practices (Clean Architecture, RBAC, CI/CD, multi-level
+            caching, security hardening) are achievable even within an academic project scope.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 9 ══════════════ -->
+      <section id="ch9" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 9</span>
+          <h1 class="chapter-title">Future <span>Enhancements</span></h1>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Phase 1 – Native Mobile Apps (Month 7–8)</div>
+            <div class="tl-body">Build and release Android APK and iOS IPA using the existing Flutter codebase.
+              Implement biometric authentication, native push notification tap actions, and app-store-compliant in-app
+              purchase flow (Google Play Billing / Apple IAP) replacing web-based Razorpay for mobile.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Phase 2 – Social Trading (Month 8–9)</div>
+            <div class="tl-body">Allow users to follow top-ranked traders on the leaderboard and "copy" their recent
+              trades as paper orders. Introduce a social feed showing trades, predictions, and achievements. Portfolio
+              sharing via public profile links.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Phase 3 – AI-Driven Sentiment Analysis (Month 9–10)</div>
+            <div class="tl-body">Integrate NLP sentiment scoring on NSE announcements and news feeds. Display a
+              sentiment indicator (Bullish/Bearish/Neutral) on each stock detail screen. Use Google Cloud Natural
+              Language API or a fine-tuned BERT model deployed on Cloud Run.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Phase 4 – Crypto Trading Simulator (Month 10–11)</div>
+            <div class="tl-body">Extend the trading engine to support top 20 cryptocurrencies via CoinGecko API. Crypto
+              portfolio tracked separately. New achievement badges, crypto-specific charts (24h, 7d, 30d), and crypto
+              quiz questions.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Phase 5 – Mutual Fund Simulator (Month 12+)</div>
+            <div class="tl-body">Simulate SIP (Systematic Investment Plan) investments in AMFI-registered mutual funds.
+              NAV data via MF API. SIP return calculator, XIRR computation, and fund comparison tools.</div>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <strong>Technical Debt Items:</strong> Implement GraphQL endpoint for admin analytics panel (currently REST),
+          migrate market data cache to TimescaleDB extension for improved time-series queries, add automated restore
+          testing for PostgreSQL backups, and implement A/B testing framework for UI variants.
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 10 ══════════════ -->
+      <section id="ch10" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 10</span>
+          <h1 class="chapter-title"><span>References</span></h1>
+        </div>
+        <div class="card">
+          <ol style="padding-left:24px;line-height:2.2;">
+            <li>Google LLC, "Flutter Documentation," <em>Flutter SDK v3.x</em>, [Online]. Available:
+              https://docs.flutter.dev. [Accessed: Feb. 2026].</li>
+            <li>Google LLC, "Firebase Documentation — Firestore, Authentication, Cloud Functions," [Online]. Available:
+              https://firebase.google.com/docs. [Accessed: Feb. 2026].</li>
+            <li>R. C. Martin, <em>Clean Architecture: A Craftsman's Guide to Software Structure and Design</em>.
+              Prentice Hall, 2017, pp. 1–432.</li>
+            <li>Alpha Vantage Inc., "Alpha Vantage API Documentation," [Online]. Available:
+              https://www.alphavantage.co/documentation. [Accessed: Feb. 2026].</li>
+            <li>Yahoo Finance, "Yahoo Finance API (Unofficial)," via RapidAPI, [Online]. Available:
+              https://rapidapi.com/apidojo/api/yahoo-finance1. [Accessed: Feb. 2026].</li>
+            <li>Razorpay Software Private Limited, "Razorpay Payment Gateway Integration," [Online]. Available:
+              https://razorpay.com/docs. [Accessed: Feb. 2026].</li>
+            <li>R. Rivest and A. Shamir, "JWT (JSON Web Token) - RFC 7519," <em>Internet Engineering Task Force
+                (IETF)</em>, 2015.</li>
+            <li>SEBI (Securities and Exchange Board of India), "Investor Education and Protection Fund," [Online].
+              Available: https://www.sebi.gov.in. [Accessed: Jan. 2026].</li>
+            <li>NSE India Ltd., "National Stock Exchange — Market Data," [Online]. Available: https://www.nseindia.com.
+              [Accessed: Feb. 2026].</li>
+            <li>P. Beedle et al., "Design Patterns: Elements of Reusable Object-Oriented Software,"
+              <em>Addison-Wesley</em>, 1994.
+            </li>
+            <li>Remi Rousselet, "Riverpod 2.0 — Flutter State Management," [Online]. Available: https://riverpod.dev.
+              [Accessed: Feb. 2026].</li>
+            <li>PostgreSQL Global Development Group, "PostgreSQL 16 Documentation," [Online]. Available:
+              https://www.postgresql.org/docs/16. [Accessed: Feb. 2026].</li>
+            <li>M. Fowler, <em>Patterns of Enterprise Application Architecture</em>. Addison-Wesley, 2002.</li>
+            <li>Dart Team, "Dart Language Tour," [Online]. Available: https://dart.dev/guides/language/language-tour.
+              [Accessed: Jan. 2026].</li>
+            <li>GitHub Inc., "GitHub Actions Documentation," [Online]. Available: https://docs.github.com/en/actions.
+              [Accessed: Feb. 2026].</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ══════════════ CHAPTER 11 ══════════════ -->
+      <section id="ch11" class="page-section">
+        <div class="chapter-header">
+          <span class="chapter-number">Chapter 11</span>
+          <h1 class="chapter-title"><span>Appendix</span></h1>
+        </div>
+
+        <h2 class="section-h">A. SQL Schema (Key Tables)</h2>
+        <pre><code><span class="kw">CREATE TABLE</span> stocks_master (
+  id          SERIAL PRIMARY KEY,
+  symbol      VARCHAR(20) NOT NULL UNIQUE,
+  name        VARCHAR(100) NOT NULL,
+  exchange    VARCHAR(10) NOT NULL,
+  sector      VARCHAR(50),
+  lot_size    INTEGER DEFAULT 1,
+  volatility  DECIMAL(5, 4),
+  market_cap  BIGINT,
+  pe_ratio    DECIMAL(8, 2),
+  week_52_high DECIMAL(10, 2),
+  week_52_low  DECIMAL(10, 2),
+  is_active   BOOLEAN DEFAULT TRUE,
+  is_fno_available BOOLEAN DEFAULT FALSE,
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<span class="kw">CREATE TABLE</span> payments (
+  id                     UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id                VARCHAR(100) NOT NULL,
+  subscription_id        UUID REFERENCES subscriptions(id),
+  amount                 DECIMAL(10, 2) NOT NULL,
+  currency               VARCHAR(3) DEFAULT <span class="str">'INR'</span>,
+  gateway                VARCHAR(50),
+  gateway_transaction_id VARCHAR(200) UNIQUE,
+  status                 VARCHAR(20) NOT NULL,
+  invoice_number         VARCHAR(50) UNIQUE,
+  initiated_at           TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  completed_at           TIMESTAMP
+);
+
+<span class="kw">CREATE INDEX</span> idx_payments_user ON payments(user_id);
+<span class="kw">CREATE INDEX</span> idx_payments_status ON payments(status);
+
+<span class="kw">CREATE TABLE</span> market_data_cache (
+  id           BIGSERIAL PRIMARY KEY,
+  symbol       VARCHAR(20) NOT NULL,
+  timestamp    TIMESTAMP NOT NULL,
+  open         DECIMAL(10, 2),
+  high         DECIMAL(10, 2),
+  low          DECIMAL(10, 2),
+  close        DECIMAL(10, 2),
+  volume       BIGINT,
+  UNIQUE(symbol, timestamp)
+) PARTITION BY RANGE (timestamp);
+</code></pre>
+
+        <h2 class="section-h">B. Sample API Requests</h2>
+        <pre><code><span class="cm">// POST /auth/login</span>
+<span class="kw">POST</span> https://api.paperbull.com/v1/auth/login
+Content-Type: application/json
+
+{
+  <span class="str">"identifier"</span>: <span class="str">"user@example.com"</span>,
+  <span class="str">"password"</span>: <span class="str">"SecurePass123!"</span>
+}
+
+<span class="cm">// Response 200</span>
+{
+  <span class="str">"success"</span>: true,
+  <span class="str">"data"</span>: {
+    <span class="str">"accessToken"</span>: <span class="str">"eyJhbGci..."</span>,
+    <span class="str">"refreshToken"</span>: <span class="str">"eyJhbGci..."</span>,
+    <span class="str">"expiresIn"</span>: <span class="num">900</span>
+  }
+}
+
+<span class="cm">// POST /trading/place-order (Authenticated)</span>
+<span class="kw">POST</span> https://api.paperbull.com/v1/trading/place-order
+Authorization: Bearer &lt;JWT&gt;
+
+{
+  <span class="str">"symbol"</span>: <span class="str">"RELIANCE"</span>,
+  <span class="str">"orderType"</span>: <span class="str">"limit"</span>,
+  <span class="str">"side"</span>: <span class="str">"buy"</span>,
+  <span class="str">"tradingMode"</span>: <span class="str">"delivery"</span>,
+  <span class="str">"quantity"</span>: <span class="num">10</span>,
+  <span class="str">"price"</span>: <span class="num">2480.00</span>
+}
+</code></pre>
+
+        <h2 class="section-h">C. API Endpoint Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Module</th>
+                <th>Auth Required</th>
+                <th>Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>POST</td>
+                <td><code>/auth/register</code></td>
+                <td>Auth</td>
+                <td>No</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/auth/login</code></td>
+                <td>Auth</td>
+                <td>No</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/market/stocks</code></td>
+                <td>Market</td>
+                <td>Yes</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/market/stock/:symbol</code></td>
+                <td>Market</td>
+                <td>Yes</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/trading/place-order</code></td>
+                <td>Trading</td>
+                <td>Yes</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/portfolio/holdings</code></td>
+                <td>Portfolio</td>
+                <td>Yes</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/fno/option-chain/:underlying</code></td>
+                <td>F&amp;O</td>
+                <td>Yes</td>
+                <td>Premium</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/predictions/submit</code></td>
+                <td>Predictions</td>
+                <td>Yes</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/quiz/submit-answer</code></td>
+                <td>Quiz</td>
+                <td>Yes</td>
+                <td>All</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/admin/analytics</code></td>
+                <td>Admin</td>
+                <td>Yes</td>
+                <td>Admin</td>
+              </tr>
+              <tr>
+                <td>PUT</td>
+                <td><code>/admin/user/:id/status</code></td>
+                <td>Admin</td>
+                <td>Yes</td>
+                <td>Admin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-h">D. Deployment Guide</h2>
+        <pre><code><span class="cm"># 1. Prerequisites</span>
+Flutter SDK ≥ 3.0 | Node.js ≥ 18 | Firebase CLI | PostgreSQL 16 | Docker
+
+<span class="cm"># 2. Clone &amp; Setup</span>
+git clone https://github.com/yourname/paperbull_flutter.git
+cd paperbull_flutter
+flutter pub get
+
+<span class="cm"># 3. Configure Environment</span>
+cp .env.example .env
+<span class="cm"># Fill: FIREBASE_PROJECT_ID, API_BASE_URL, RAZORPAY_KEY</span>
+
+<span class="cm"># 4. Run Development</span>
+flutter run -d chrome --web-port 3000
+
+<span class="cm"># 5. Build Production</span>
+flutter build web --release --dart-define=ENV=production
+
+<span class="cm"># 6. Deploy to Firebase Hosting</span>
+firebase login
+firebase deploy --only hosting
+
+<span class="cm"># 7. Deploy Custom API (Docker)</span>
+cd backend/
+docker build -t paperbull-api .
+docker push gcr.io/PROJECT_ID/paperbull-api
+gcloud run deploy paperbull-api --image gcr.io/PROJECT_ID/paperbull-api
+
+<span class="cm"># 8. CI/CD (Automatic via GitHub Actions)</span>
+<span class="cm"># Push to main → tests → build → deploy</span>
+</code></pre>
+
+        <h2 class="section-h">E. Firestore Security Rules</h2>
+        <pre><code><span class="kw">rules_version</span> = <span class="str">'2'</span>;
+<span class="kw">service</span> cloud.firestore {
+  <span class="kw">match</span> /databases/{database}/documents {
+    <span class="kw">match</span> /users/{userId} {
+      <span class="kw">allow</span> read, update: <span class="kw">if</span> request.auth.uid == userId;
+      <span class="kw">allow</span> create: <span class="kw">if</span> request.auth.uid != null;
+    }
+    <span class="kw">match</span> /orders/{orderId} {
+      <span class="kw">allow</span> create: <span class="kw">if</span> request.auth.uid == request.resource.data.userId;
+      <span class="kw">allow</span> read: <span class="kw">if</span> request.auth.uid == resource.data.userId;
+      <span class="kw">allow</span> update, delete: <span class="kw">if</span> <span class="kw">false</span>; <span class="cm">// Orders are immutable</span>
+    }
+    <span class="kw">match</span> /admin/{document=**} {
+      <span class="kw">allow</span> read, write: <span class="kw">if</span> request.auth.token.role == <span class="str">'admin'</span>;
+    }
+  }
+}
+</code></pre>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Highlight active TOC link on scroll
+    const sections = document.querySelectorAll('[id]');
+    const tocLinks = document.querySelectorAll('.toc-sidebar a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(link => link.classList.remove('active'));
+          const active = document.querySelector(`.toc-sidebar a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+
+</html>
